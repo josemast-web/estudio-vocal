@@ -1,0 +1,21 @@
+Estudio Vocal utiliza los siguientes componentes en el APK.
+
+Oboe 1.11.2, Apache-2.0
+https://github.com/google/oboe
+RNNoise v0.1.1, 6cbfd53eb348, BSD-3-Clause, modelo incorporado en rnn_data.c
+RNNoise v0.2, biblioteca separada libclean2.so, con el modelo distribuido por Xiph para v0.2.
+https://github.com/xiph/rnnoise
+libebur128 v1.2.6, MIT, medición de sonoridad y pico real
+https://github.com/jiixyj/libebur128
+Signalsmith Stretch 88061fd4eda5 y Signalsmith Linear 7bb1c8f36794, MIT
+https://github.com/Signalsmith-Audio/signalsmith-stretch
+https://github.com/Signalsmith-Audio/linear
+LAME 3.100, LGPL, compilado como biblioteca compartida libmp3lame.so por separado
+https://lame.sourceforge.io/
+https://deb.debian.org/debian/pool/main/l/lame/lame_3.100.orig.tar.gz
+FreePats Upright Piano KW, versión pequeña del 3 de julio de 2019, CC0.
+Se usaron 26 muestras raíz a 24 kHz para cubrir el teclado por registros.
+https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html
+Las licencias se incluyen en los assets del APK. Los componentes de procesamiento están en
+app/src/main/cpp y se vuelven a compilar usando compilar.ps1. La interfaz usa AndroidX y Kotlin.
+La propuesta tomó inspiración funcional de Fossify. El proyecto contiene una implementación propia.

@@ -1,0 +1,18 @@
+[submodule "oboe"]
+	path = app/src/main/cpp/oboe
+	url = https://github.com/google/oboe.git
+[submodule "rnnoise"]
+	path = app/src/main/cpp/rnnoise
+	url = https://github.com/xiph/rnnoise.git
+[submodule "rnnoise2"]
+	path = app/src/main/cpp/rnnoise2
+	url = https://github.com/xiph/rnnoise.git
+[submodule "ebur128"]
+	path = app/src/main/cpp/ebur128
+	url = https://github.com/jiixyj/libebur128.git
+[submodule "signalsmith-linear"]
+	path = app/src/main/cpp/signalsmith-linear
+	url = https://github.com/Signalsmith-Audio/linear.git
+[submodule "stretch"]
+	path = app/src/main/cpp/stretch
+	url = https://github.com/Signalsmith-Audio/signalsmith-stretch.git

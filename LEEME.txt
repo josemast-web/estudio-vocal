@@ -1,0 +1,178 @@
+ESTUDIO VOCAL 1.8 PARA ANDROID
+
+Instalador
+  entregas/EstudioVocal-1.8-Android.apk
+  Android 9 o posterior. Un solo APK con ARM64 y ARM de 32 bits, firmado localmente.
+  Para el Infinix NOTE 30 Pro X678B con Android 14, copia este APK al teléfono por el medio
+  que prefieras, ábrelo desde Archivos y pulsa Instalar. Si XOS pide autorización para
+  instalar desde esa aplicación, concédela para esta instalación. Se puede revocar después.
+  La instalación manual y el uso cotidiano funcionan sin depuración USB.
+  La aplicación funciona sin cuenta, solicitudes de red ni descargas de sonidos.
+
+Evitar voces repetidas en la versión 1.8
+  Si puedes, escucha las pistas con audífonos de cable y mantén un volumen moderado.
+  En Preparar grabación, Guía de grabación controla lo que oyes durante la toma.
+  Afecta las voces, el piano, la base, el click, la preescucha y la cuenta previa.
+  En 0 % se silencia la guía. El nivel del micrófono y la mezcla exportada se conservan.
+
+  Al pulsar Grabar con guía, la app abre una salida silenciosa para identificarla.
+  Si detecta el altavoz del teléfono o Android no identifica la salida, puedes volver,
+  grabar sin guía solo esa vez o continuar al volumen indicado. La opción Reducir eco
+  del altavoz viene activada. Limita la guía de esas tomas al 30 % como máximo.
+  No cambia el volumen del teléfono. Si usas un altavoz Bluetooth, baja manualmente
+  la guía o silénciala. Android puede identificarlo igual que unos audífonos Bluetooth.
+
+  Tras guardar una toma con guía, la app busca repeticiones estables del sonido reproducido.
+  Con la protección activa para altavoz o salida desconocida, la app puede crear una
+  copia con menos retorno. Escúchala con Solo. Editar > Restaurar voz original recupera
+  la toma sin procesar. En los demás casos, si detecta retorno muestra un aviso.
+  El análisis puede omitir ecos débiles, cambiantes o muy breves. Si hay saltos en
+  la guía, se conserva la grabación sin procesar. Las tomas anteriores no se modifican.
+
+  Para comprobar la conexión, graba una frase en Voz 1 y luego guarda cinco segundos
+  de silencio en Voz 2 mientras escuchas la primera pista. Escucha Voz 2 en Solo con
+  el click desactivado. Repite con audífonos. Si oyes la frase, está entrando la guía.
+  Calibrar audio corrige el tiempo de entrada y muestra la concordancia de las medidas.
+  No elimina el sonido que el micrófono ya ha recogido.
+
+Grabar una sesión
+  Toca una pista de voz y pulsa Grabar. Autoriza el micrófono cuando Android lo solicite.
+  Los auriculares con cable reducen el riesgo de que la guía entre por el micrófono.
+  En Calibrar audio puedes acercar el micrófono a un auricular o al altavoz y medir el desfase.
+  Con audífonos Bluetooth también puedes marcar ocho pulsos. Esta opción estima el retardo a
+  partir de tus toques. La app recuerda el ajuste para esa entrada y salida. Una toma de prueba
+  cantando sobre el click permite comprobar el resultado con tus propios audífonos.
+  Una pausa breve en la salida del acompañamiento conserva el micrófono en marcha.
+  Si la guía tuvo un salto, la app lo indica al guardar la toma.
+  Finalizar toma guarda el WAV mono. La grabación también se puede detener desde la notificación.
+  Las nuevas tomas comienzan en el cursor. Con el bucle activo comienzan en A. Toca una zona vacía de otra pista para situarlo allí.
+  Selecciona un carril de voz libre para cada voz nueva. Si grabas encima de una toma
+  del mismo carril, ambas tomas sonarán al reproducir ese tramo.
+  Inicio vuelve al comienzo. Tocar la etiqueta de la pista cambia el destino sin mover el cursor.
+  En Ajustes musicales se eligen el compás, el tempo, el click, la tonalidad y el ajuste de captura.
+  El modo Libre usa segundos. En 6/8 el tempo cuenta negras con puntillo y el click subdivide en tres.
+
+Editar y armonizar
+  Toca una toma en la línea de tiempo y abre Editar. Puedes recortar, dividir, mover, borrar,
+  aplicar fundidos, ajustar la ganancia, normalizar por pico o escuchar la pista sola.
+  Las posiciones de inicio en el editor se expresan en milisegundos.
+  Para aplicar un efecto, selecciona la toma y abre Más > Efectos. La armonización puede crear una sola
+  voz o llenar, por turnos, las pistas libres en ese tramo. Los acordes del piano guían la elección.
+  La afinación y la limpieza se aplican después de grabar. Editar permite recuperar la toma original.
+  En Efectos puedes comparar la limpieza clásica con RNNoise 0.2 sobre la misma frase.
+  En Mezclador, cada voz tiene paneo, tres cadenas vocales (Natural, Presente y Coro) y envío
+  a reverb. El ajuste Voz original permite escuchar la señal seca. Cambiar el mezclador conserva
+  los WAV grabados. El limitador maestro protege la suma de las pistas durante la mezcla.
+  Deshacer y Rehacer guardan los cambios recientes al cerrar la sesión o si Android cierra la app.
+  Se conservan hasta 48 cambios, con un límite de tamaño para sesiones grandes. El historial es local.
+
+Liberar espacio de una sesión
+  Sesiones > Eliminar sesión pide elegir y confirmar la sesión que quieres borrar.
+  La operación borra el audio, el proyecto y su historial del teléfono. Si eliminas
+  la sesión abierta, se abre otra sesión o se crea una vacía. Los ZIP guardados
+  en una carpeta de copias se conservan.
+
+  En Sesiones > Liberar espacio verás el número y el tamaño de los archivos sin uso.
+  Al pulsar Borrar archivos sin uso se revisa de nuevo la sesión. La limpieza incluye
+  los índices de forma de onda huérfanos y respeta las bases, los originales de efectos,
+  todas las pasadas de un bucle y cualquier toma recuperable con Deshacer o Rehacer.
+  Un bucle que aún tenga una pasada disponible conserva su WAV completo. Las otras
+  sesiones se gestionan por separado. Si la sesión o el historial no pueden leerse,
+  la operación se cancela antes de borrar archivos.
+
+Línea de tiempo y accesibilidad
+  El título, el reloj y los ajustes musicales comparten la cabecera. Las flechas de página,
+  el menú Zoom, el imán y los tiradores ocupan una fila. La regla queda justo debajo.
+  Los nombres de carril ocupan 60 dp con letra normal y ganan espacio con letra grande.
+  Inicio, Deshacer, Rehacer y Exportar están debajo de Click. También puedes deshacer,
+  rehacer y exportar desde Sesiones.
+  Desliza hacia los lados para navegar. Pellizca para cambiar el zoom. Las flechas y las
+  opciones de zoom también se pueden usar con TalkBack. Navegar deja el cursor en su sitio.
+  Mantén pulsada una toma hasta que se ilumine. El teléfono da un toque de vibración si
+  la respuesta háptica está activa. Arrastra para mover la toma en el tiempo o entre voces.
+  El imán ajusta el inicio a un pulso, a un compás o permite moverlo libremente.
+  Al seleccionar una toma, verás Recorte y Fundido junto al imán. En Recorte, arrastra la barra turquesa del extremo.
+  En Fundido, arrastra la barra dorada para suavizar la entrada o la salida. Acerca el zoom
+  si los extremos quedan juntos. Editar, Dividir y Eliminar están en la barra sobre el
+  transporte. Si el cursor está fuera de la toma, Dividir indica dónde colocarlo.
+  Más contiene Solo y, al seleccionar una toma, Duplicar, Efectos, tiradores y pasadas.
+  Con TalkBack, enfoca una toma y abre sus acciones para moverla, recortarla o dividirla.
+  El nombre del carril indica Silencio o Solo. Solo afecta a la escucha y a la guía de
+  grabación. La mezcla exportada respeta los silencios y la opción de incluir la base.
+
+Bucle para ensayar y grabar
+  La regla sobre los carriles muestra compases numerados desde 1, o segundos en tiempo libre.
+  Toca un carril para colocar el cursor. En Bucle A–B marca A, vuelve al carril, coloca el
+  cursor al final y marca B. Abre Bucle A–B y pulsa Activar bucle. También puedes activar
+  directamente un compás desde el cursor. La duración mínima del tramo es 10 ms.
+  Reproducir repite el tramo. Grabar conserva cada pasada en la misma pista. La cuenta
+  y la preescucha preparan la primera entrada. Finalizar toma selecciona la última vuelta
+  completa si la siguiente quedó a medias. Selecciona la toma y entra en Más > Pasadas
+  para recuperar otra vuelta, incluida la última parcial. Al cambiar se recupera el audio
+  original de la pasada. La mezcla y las exportaciones usan solo la pasada elegida.
+  El bucle sirve para la escucha y la grabación. Exportar produce la sesión completa
+  o la pista que elijas. Las marcas, la selección de pasada y los audios viajan en el ZIP.
+
+Preparación y nivel
+  Selecciona una voz y toca Preparar grabación. Puedes activar una cuenta de un compás y
+  preescuchar hasta seis segundos del proyecto antes del cursor. Se superponen durante
+  el último compás y la toma comienza en el cursor. En modo Libre solo hay preescucha.
+  Probar nivel abre el micrófono sin guardar archivos. El medidor indica dBFS y conserva
+  el aviso de saturación hasta la siguiente prueba o toma. Los avisos de inicio y guardado
+  se muestran en pantalla y usan una vibración corta en teléfonos compatibles. Con TalkBack
+  se anuncian mediante el lector. Para escucharlos sin TalkBack, activa Avisos hablados
+  y usa audífonos. La opción requiere una voz española ya instalada que funcione sin red.
+
+Ayuda
+  Las dos primeras aperturas presentan Primeros pasos y Editar y recortar. Ayuda abre
+  los cuatro temas y sus 29 pasos en cualquier momento, sin borrar sesiones.
+
+Piano
+  Selecciona la pista Piano y toca un punto de su línea para situar el cursor.
+  Elige notas o acordes, octava y duración. Tocar una tecla coloca el sonido en el pulso más cercano.
+  Arrastra una nota existente horizontalmente para cambiar su duración. También puedes
+  tocar cualquier parte visible y usar Acortar, Alargar o Quitar nota. El límite son
+  24 pasos o la siguiente nota. En 6/8 cada paso es una corchea y el tempo cuenta negras
+  con puntillo.
+  También puedes mantener pulsada la tecla y arrastrarla hasta la línea del piano.
+  El compás se numera a partir de 1 en la pantalla. En 6/8 la unidad de la paleta es la corchea.
+
+Base de acompañamiento
+  Toca Base y después Importar MP3 o WAV y elige un MP3 o WAV local. El proyecto guarda una copia a 48 kHz
+  que conserva los canales izquierdo y derecho. Puedes regular el volumen y el balance,
+  silenciarla o usarla como guía. También se incluye en el proyecto editable.
+
+Exportar y recuperar
+  Exportar guarda la mezcla o una pista en MP3 estéreo a 192 o 256 kb/s, MP3 mono a 128
+  o 160 kb/s o WAV PCM a 48 kHz y 16 bits en mono o estéreo. El click sirve de guía.
+  Normalizar para streaming busca −14 LUFS integrados respetando un techo de −1 dBTP.
+  Si ambos objetivos entran en conflicto, la mezcla queda más baja para proteger los picos.
+  Verificar el MP3 requiere decodificarlo localmente y puede alargar la exportación.
+  Proyecto editable guarda un ZIP con las tomas y los ajustes. Se abre desde Sesiones > Importar proyecto.
+  Sesiones > Copias automáticas permite elegir una carpeta y guardar un ZIP diario por
+  sesión con sus tomas, base, ajustes e historial. Android decide cuándo ejecutar la tarea.
+  Copiar ahora solicita una copia inmediata. Cada ZIP nuevo sustituye al anterior de la
+  misma sesión después de escribirse. El menú indica el resultado de la última copia.
+  Elige una carpeta sincronizada o guarda los ZIP también en otro dispositivo para
+  recuperarlos si pierdes el teléfono. Restaura cada ZIP desde Sesiones > Importar proyecto.
+  Después de una interrupción se intenta recuperar el audio que ya había llegado al archivo.
+
+Proyecto y compilación
+  La base es esta carpeta. app contiene la interfaz Kotlin/Compose, el motor C++ y los componentes de audio.
+  compilar.ps1 construye el APK desde Gradle. Instala en el SDK de Android el NDK
+  27.3.13750724 y CMake 3.22.1. Gradle compila ambas arquitecturas desde CMake y el script
+  usa la caché local por defecto. Usa -Pruebas para generar también los APK de pruebas
+  y -SoloNativo para construir únicamente las bibliotecas de la variante de entrega.
+  firmar.ps1 genera el APK instalable. La contraseña de firma está protegida con DPAPI para la cuenta
+  Windows que creó la clave. Conserva firma-local para poder actualizar la instalación con la misma firma.
+  Para recuperar la firma en otro equipo, guarda estudio.p12 en un medio fuera del PC
+  y su contraseña en un gestor de contraseñas.
+  No distribuyas firma-local, herramientas ni archivos de verificación junto al APK.
+  Las licencias de Oboe, LAME, Signalsmith, RNNoise, libebur128 y el piano FreePats están en la app y sus fuentes
+  están identificadas en app/src/main/assets. El código de los componentes se encuentra en app/src/main/cpp.
+
+Verificación
+  Los resultados están en verificacion, agrupados por versión. En PowerShell 7,
+  compila con -Pruebas y ejecuta verificacion/1.8/verificar.ps1 con un emulador ya iniciado. Usa
+  -Modo telefono -Serie <serie-adb> para la prueba de micrófono en un teléfono y
+  -Modo paquete para verificar firma, metadatos y alineación del APK final.

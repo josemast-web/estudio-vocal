@@ -1,0 +1,2 @@
+-keep class local.estudiovocal.Native { *; }
+-keep class local.estudiovocal.Studio { public <init>(android.app.Application); }

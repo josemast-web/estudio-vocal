@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_el_archivo_no_contiene_una_pista_de_audio_compatible" formatted="false">"El archivo no contiene una pista de audio compatible."</string>
+    <string name="ui_la_frecuencia_cambia_dentro_del_archivo" formatted="false">"La frecuencia cambia dentro del archivo."</string>
+    <string name="ui_importa_un_archivo_mono_o_estereo" formatted="false">"Importa un archivo mono o estéreo."</string>
+    <string name="ui_codificacion_pcm_incompatible" formatted="false">"Codificación PCM incompatible."</string>
+    <string name="ui_microfono_interno" formatted="false">"Micrófono interno"</string>
+    <string name="ui_altavoz" formatted="false">"Altavoz"</string>
+    <string name="ui_audifonos_con_cable" formatted="false">"Audífonos con cable"</string>
+    <string name="ui_bluetooth" formatted="false">"Bluetooth"</string>
+    <string name="ui_el_microfono_no_distinguio_tres_senales_acerca_el_altavoz" formatted="false">"El micrófono no distinguió tres señales. Acerca el altavoz o usa la prueba por toques."</string>
+    <string name="ui_las_mediciones_varian_demasiado_repite_en_un_lugar_tranquilo" formatted="false">"Las mediciones varían demasiado. Repite en un lugar tranquilo."</string>
+    <string name="ui_grabacion_de_voces" formatted="false">"Grabación de voces"</string>
+    <string name="ui_estudio_vocal_esta_grabando" formatted="false">"Voice DAW está grabando"</string>
+    <string name="ui_toca_para_volver_a_la_sesion" formatted="false">"Toca para volver a la sesión."</string>
+    <string name="ui_finalizar_toma" formatted="false">"Finalizar toma"</string>
+    <string name="ui_primeros_pasos" formatted="false">"Primeros pasos"</string>
+    <string name="ui_grabar_escuchar_y_exportar_tu_primera_sesion" formatted="false">"Grabar, escuchar y exportar tu primera sesión."</string>
+    <string name="ui_tu_estudio_en_el_telefono" formatted="false">"Tu estudio en el teléfono"</string>
+    <string name="ui_cada_sesion_tiene_ocho_carriles_voz_1_a_voz" formatted="false">"Cada sesión tiene ocho carriles: Voz 1 a Voz 5 para grabar, Piano para notas o acordes de guía, Base para una pista instrumental y Click como metrónomo. Los cambios se guardan solos en el teléfono y no necesitas internet."</string>
+    <string name="ui_elige_tempo_y_tonalidad" formatted="false">"Elige tempo y tonalidad"</string>
+    <string name="ui_toca_el_compas_y_tempo_por_ejemplo_4_4" formatted="false">"Toca el compás y tempo (por ejemplo «4/4 · 96 BPM») o la tonalidad («Do M») en la parte superior para abrir los Ajustes musicales. Allí eliges compás, tempo, tonalidad y si suena el click. Afinar y crear armonías usan esta tonalidad."</string>
+    <string name="ui_importa_tu_base_opcional" formatted="false">"Importa tu base (opcional)"</string>
+    <string name="ui_si_cantas_sobre_un_instrumental_toca_el_carril_base" formatted="false">"Si cantas sobre un instrumental, toca el carril Base y luego «Importar MP3 o WAV». Después puedes cambiarla, quitarla o decidir si se incluye en la mezcla."</string>
+    <string name="ui_usa_audifonos_y_calibra" formatted="false">"Usa audífonos y calibra"</string>
+    <string name="ui_con_el_altavoz_el_microfono_capta_el_click_y" formatted="false">"Con el altavoz, el micrófono capta el click y las otras voces. Los audífonos con cable dan la mejor sincronía; los Bluetooth agregan retraso. La primera vez que uses unos audífonos, toca «Calibrar audio» debajo de los carriles."</string>
+    <string name="ui_prepara_la_entrada" formatted="false">"Prepara la entrada"</string>
+    <string name="ui_en_una_pista_de_voz_abre_preparar_grabacion_comprueba" formatted="false">"Selecciona una voz y pulsa el micrófono junto a Grabar. Ajusta el volumen de la guía y la reducción de eco del altavoz. Puedes probar el nivel de entrada, activar la cuenta previa o escuchar hasta seis segundos antes de la toma."</string>
+    <string name="ui_graba_una_toma" formatted="false">"Graba una toma"</string>
+    <string name="ui_toca_un_carril_de_voz_en_el_punto_donde" formatted="false">"Toca un carril de voz en el punto donde quieras empezar: la línea roja es el cursor. Pulsa «● Grabar»; la primera vez Android pedirá permiso para el micrófono. La barra roja inferior muestra el nivel. Pulsa «Finalizar toma» o usa la notificación para detener."</string>
+    <string name="ui_escucha_y_corrige" formatted="false">"Escucha y corrige"</string>
+    <string name="ui_exporta_y_vuelve_aqui" formatted="false">"Exporta y vuelve aquí"</string>
+    <string name="ui_editar_y_recortar" formatted="false">"Editar y recortar"</string>
+    <string name="ui_seleccionar_recortar_dividir_mover_y_ajustar_tomas" formatted="false">"Seleccionar, recortar, dividir, mover y ajustar tomas."</string>
+    <string name="ui_selecciona_una_toma" formatted="false">"Selecciona una toma"</string>
+    <string name="ui_toca_la_toma_dentro_de_su_carril_se_resalta" formatted="false">"Toca la forma de onda. La toma se ilumina y aparecen «Editar», «Dividir», «Eliminar» y «Más» en la barra fija justo encima del transporte."</string>
+    <string name="ui_navega_por_la_linea_de_tiempo" formatted="false">"Navega por la línea de tiempo"</string>
+    <string name="ui_desliza_horizontalmente_para_ver_otro_tramo_pellizca_con_dos" formatted="false">"Desliza horizontalmente para ver otro tramo. Pellizca con dos dedos para acercar o alejar, o usa las flechas de página y el menú «Zoom». El cursor conserva su posición."</string>
+    <string name="ui_recorta_o_divide" formatted="false">"Recorta o divide"</string>
+    <string name="ui_en_editar_mueve_el_control_punto_de_corte_o" formatted="false">"Selecciona la toma. En «Tiradores», elige «Recorte» y arrastra cualquiera de las dos barras turquesas desde el borde. Elige «Fundido» para suavizar la entrada o la salida con las barras doradas. Para dividir, toca el punto de corte en la toma y pulsa «Dividir»."</string>
+    <string name="ui_mueve_una_toma" formatted="false">"Mueve una toma"</string>
+    <string name="ui_en_editar_escribe_el_nuevo_inicio_en_inicio_en" formatted="false">"Mantén pulsada la toma hasta que se ilumine y sientas la vibración. Arrastra a los lados para cambiar el inicio o hacia otra pista de voz para cambiarla de carril. Con «Imán» eliges pulso, compás o libre."</string>
+    <string name="ui_edita_en_el_carril" formatted="false">"Edita en el carril"</string>
+    <string name="ui_manten_pulsada_una_toma_y_arrastrala_a_otro_punto" formatted="false">"Mantén pulsada la toma para moverla. El imán ajusta su inicio. Para editar un borde, elige «Recorte» o «Fundido» junto al imán y arrastra la barra de color. TalkBack ofrece acciones en cada toma."</string>
+    <string name="ui_ajusta_volumen_y_ganancia" formatted="false">"Ajusta volumen y ganancia"</string>
+    <string name="ui_el_control_deslizante_bajo_los_carriles_cambia_el_volumen" formatted="false">"«Volumen» en la barra fija cambia el nivel de toda la pista. En «Editar» puedes ajustar la ganancia de una sola toma, normalizarla a −1 dBFS y aplicar fundidos cortos."</string>
+    <string name="ui_escucha_sola_o_elimina" formatted="false">"Escucha sola o elimina"</string>
+    <string name="ui_efectos_mezcla_y_piano" formatted="false">"Efectos, mezcla y piano"</string>
+    <string name="ui_limpiar_y_afinar_crear_armonias_mezclar_y_escribir_acordes" formatted="false">"Limpiar y afinar, crear armonías, mezclar y escribir acordes."</string>
+    <string name="ui_limpia_y_afina" formatted="false">"Limpia y afina"</string>
+    <string name="ui_selecciona_una_toma_y_abre_efectos_intensidad_controla_cuanto" formatted="false">"Selecciona una toma y abre «Efectos». «Intensidad» controla cuánto actúa el efecto. En «Limpieza» eliges el método Clásica o RNNoise 0.2, y «Escuchar clásica y 0.2» te deja compararlos antes de aplicar «Reducir ruido». «Afinar» acerca la voz a la tonalidad de la sesión."</string>
+    <string name="ui_crea_armonias" formatted="false">"Crea armonías"</string>
+    <string name="ui_elige_un_intervalo_en_armonia_y_toca_crear_voz" formatted="false">"Elige un intervalo en «Armonía» y toca «Crear voz en otra pista»: la nueva voz se coloca en un carril libre de ese tramo. «Armonizar todas las pistas libres» llena los carriles vacíos de una vez."</string>
+    <string name="ui_recupera_la_voz_original" formatted="false">"Recupera la voz original"</string>
+    <string name="ui_los_efectos_no_borran_tu_grabacion_en_editar_aparece" formatted="false">"Los efectos no borran tu grabación. En «Editar» aparece «Restaurar voz original» para volver a la toma sin procesar."</string>
+    <string name="ui_mezcla_las_voces" formatted="false">"Mezcla las voces"</string>
+    <string name="ui_escribe_notas_y_acordes" formatted="false">"Escribe notas y acordes"</string>
+    <string name="ui_toca_el_carril_piano_y_elige_notas_o_acordes" formatted="false">"Toca el carril Piano y elige «Notas» o «Acordes», la octava y la duración en pulsos. Toca un grado de la escala para colocarlo en el cursor, o mantenlo pulsado y arrástralo al carril Piano. Con el compás «Libre» el piano no está disponible."</string>
+    <string name="ui_alarga_o_acorta_notas" formatted="false">"Alarga o acorta notas"</string>
+    <string name="ui_arrastra_hacia_los_lados_una_nota_del_carril_piano" formatted="false">"Arrastra hacia los lados una nota del carril Piano (la barra dorada marca su final) para cambiar su duración por pulsos. También puedes tocar la nota y usar «−» y «+» debajo de los carriles. Una nota se alarga como máximo hasta la siguiente."</string>
+    <string name="ui_los_acordes_guian_las_armonias" formatted="false">"Los acordes guían las armonías"</string>
+    <string name="ui_cuando_hay_acordes_en_el_carril_piano_las_armonias" formatted="false">"Cuando hay acordes en el carril Piano, las armonías eligen notas que encajan con el acorde de cada tramo."</string>
+    <string name="ui_exportar_respaldo_y_latencia" formatted="false">"Exportar, respaldo y latencia"</string>
+    <string name="ui_guardar_archivos_copiar_el_proyecto_y_corregir_el_retraso" formatted="false">"Guardar archivos, copiar el proyecto y corregir el retraso."</string>
+    <string name="ui_exporta_audio" formatted="false">"Exporta audio"</string>
+    <string name="ui_en_exportar_elige_mp3_o_wav_la_mezcla_completa" formatted="false">"En «Exportar», elige MP3 o WAV, la mezcla completa o una sola pista, estéreo o mono y la calidad del MP3. «Normalizar para streaming» busca −14 LUFS y reduce el nivel cuando hace falta para respetar −1 dBTP. El click no se incluye en el archivo."</string>
+    <string name="ui_guarda_una_copia_del_proyecto" formatted="false">"Guarda una copia del proyecto"</string>
+    <string name="ui_calibra_el_retraso" formatted="false">"Calibra el retraso"</string>
+    <string name="ui_en_calibrar_audio_medir_con_el_microfono_emite_senales" formatted="false">"En «Calibrar audio», «Medir con el micrófono» emite señales breves: acerca el micrófono al altavoz o a un auricular. Con Bluetooth, usa «Calibrar por toques» y toca ocho veces siguiendo el pulso."</string>
+    <string name="ui_ajuste_fino_manual" formatted="false">"Ajuste fino manual"</string>
+    <string name="ui_si_las_tomas_aun_quedan_corridas_respecto_al_click" formatted="false">"Si las tomas aún quedan corridas respecto al click, abre los Ajustes musicales y cambia «Ajuste de futuras tomas (ms)»: un valor negativo las adelanta. Pulsa «Aplicar tempo y ajuste»; solo afecta las tomas que grabes después."</string>
+    <string name="ui_organiza_tus_sesiones" formatted="false">"Organiza tus sesiones"</string>
+    <string name="ui_en_sesiones_abres_creas_o_cambias_el_nombre_de" formatted="false">"En «Sesiones» abres, creas o cambias el nombre de una sesión. Cada sesión guarda su propio tempo, tonalidad, base y tomas. En «Liberar espacio» puedes ver cuánto ocupan los archivos sin uso y borrarlos de esta sesión."</string>
+    <string name="ui_guide_progress">"Paso %1$d de %2$d"</string>
+    <string name="ui_entendido" formatted="false">"Entendido"</string>
+    <string name="ui_siguiente" formatted="false">"Siguiente"</string>
+    <string name="ui_anterior" formatted="false">"Anterior"</string>
+    <string name="ui_temas" formatted="false">"Temas"</string>
+    <string name="ui_omitir" formatted="false">"Omitir"</string>
+    <string name="ui_cerrar" formatted="false">"Cerrar"</string>
+    <string name="ui_ayuda" formatted="false">"Ayuda"</string>
+    <string name="ui_elige_un_tema_para_ver_la_guia_paso_a" formatted="false">"Elige un tema para ver la guía paso a paso."</string>
+    <string name="ui_abrir_guia" formatted="false">"Abrir guía"</string>
+    <string name="ui_consejo_la_linea_roja_es_el_cursor_grabar_y" formatted="false">"Consejo: la línea roja es el cursor. «Grabar» y «Reproducir» empiezan desde ahí."</string>
+    <string name="ui_piano" formatted="false">"Piano"</string>
+    <string name="ui_click" formatted="false">"Click"</string>
+    <string name="ui_base" formatted="false">"Base"</string>
+    <string name="ui_voz" formatted="false">"Voz "</string>
+    <string name="ui_libre" formatted="false">"Libre"</string>
+    <string name="ui_6_8" formatted="false">"6/8"</string>
+    <string name="ui_activa_el_permiso_de_microfono_para_grabar_una_voz" formatted="false">"Activa el permiso de micrófono para grabar una voz."</string>
+    <string name="ui_choice_value">"%1$s %2$s"</string>
+    <string name="ui_sesiones" formatted="false">"Sesiones"</string>
+    <string name="ui_abrir_sesion" formatted="false">"Abrir sesión"</string>
+    <string name="ui_nueva_sesion" formatted="false">"Nueva sesión"</string>
+    <string name="ui_cambiar_nombre" formatted="false">"Cambiar nombre"</string>
+    <string name="ui_importar_proyecto" formatted="false">"Importar proyecto"</string>
+    <string name="ui_licencias" formatted="false">"Licencias"</string>
+    <string name="ui_bpm" formatted="false">" BPM"</string>
+    <string name="ui_ajustes_musicales" formatted="false">"Ajustes musicales"</string>
+    <string name="ui_m" formatted="false">" m"</string>
+    <string name="ui_m_2" formatted="false">" M"</string>
+    <string name="ui_pagina_anterior" formatted="false">"Página anterior"</string>
+    <string name="ui_symbol" formatted="false">"‹"</string>
+    <string name="ui_compas" formatted="false">"Compás "</string>
+    <string name="ui_zoom" formatted="false">"Zoom −"</string>
+    <string name="ui_zoom_2" formatted="false">"Zoom +"</string>
+    <string name="ui_pagina_siguiente" formatted="false">"Página siguiente"</string>
+    <string name="ui_symbol_2" formatted="false">"›"</string>
+    <string name="ui_iman" formatted="false">"Imán"</string>
+    <string name="ui_pulso" formatted="false">"Pulso"</string>
+    <string name="ui_compas_2" formatted="false">"Compás"</string>
+    <string name="ui_silencio" formatted="false">"Silencio"</string>
+    <string name="ui_solo" formatted="false">"Solo"</string>
+    <string name="ui_editar_toma" formatted="false">"Editar toma"</string>
+    <string name="ui_elegir_compas_para_el_piano" formatted="false">"Elegir compás para el piano"</string>
+    <string name="ui_acordes" formatted="false">"Acordes"</string>
+    <string name="ui_notas" formatted="false">"Notas"</string>
+    <string name="ui_oct" formatted="false">"Oct."</string>
+    <string name="ui_pulsos" formatted="false">" pulsos"</string>
+    <string name="ui_beat_count">"%1$d pulsos"</string>
+    <string name="ui_pulso_2" formatted="false">" · Pulso "</string>
+    <string name="ui_acortar_nota_un_pulso" formatted="false">"Acortar nota un pulso"</string>
+    <string name="ui_symbol_3" formatted="false">"−"</string>
+    <string name="ui_p" formatted="false">" p"</string>
+    <string name="ui_alargar_nota_un_pulso" formatted="false">"Alargar nota un pulso"</string>
+    <string name="ui_symbol_4" formatted="false">"+"</string>
+    <string name="ui_quitar_nota" formatted="false">"Quitar nota"</string>
+    <string name="ui_editar" formatted="false">"Editar"</string>
+    <string name="ui_efectos" formatted="false">"Efectos"</string>
+    <string name="ui_efectos_vocales" formatted="false">"Efectos vocales"</string>
+    <string name="ui_dividir" formatted="false">"Dividir"</string>
+    <string name="ui_duplicar" formatted="false">"Duplicar"</string>
+    <string name="ui_eliminar" formatted="false">"Eliminar"</string>
+    <string name="ui_ajustar_metronomo" formatted="false">"Ajustar metrónomo"</string>
+    <string name="ui_quitar_solo" formatted="false">"Quitar solo"</string>
+    <string name="ui_acompanamiento" formatted="false">"Acompañamiento"</string>
+    <string name="ui_importar_mp3_o_wav" formatted="false">"Importar MP3 o WAV"</string>
+    <string name="ui_cambiar_base" formatted="false">"Cambiar base"</string>
+    <string name="ui_quitar" formatted="false">"Quitar"</string>
+    <string name="ui_incluir_base_en_la_mezcla" formatted="false">"Incluir base en la mezcla"</string>
+    <string name="ui_activar" formatted="false">"Activar"</string>
+    <string name="ui_silenciar" formatted="false">"Silenciar"</string>
+    <string name="ui_volumen" formatted="false">"Volumen "</string>
+    <string name="ui_symbol_5" formatted="false">" %"</string>
+    <string name="ui_mezclador" formatted="false">"Mezclador"</string>
+    <string name="ui_calibrar_audio" formatted="false">"Calibrar audio"</string>
+    <string name="ui_limitador_maestro_reduccion_maxima" formatted="false">"Limitador maestro · reducción máxima "</string>
+    <string name="ui_preparar_grabacion" formatted="false">"Preparar grabación"</string>
+    <string name="ui_entrada_en" formatted="false">"Entrada en "</string>
+    <string name="ui_para_grabar_selecciona_una_pista_de_voz" formatted="false">"Para grabar, selecciona una pista de voz."</string>
+    <string name="ui_inicio" formatted="false">"Inicio"</string>
+    <string name="ui_deshacer" formatted="false">"Deshacer"</string>
+    <string name="ui_rehacer" formatted="false">"Rehacer"</string>
+    <string name="ui_exportar" formatted="false">"Exportar"</string>
+    <string name="ui_detener" formatted="false">"Detener"</string>
+    <string name="ui_reproducir" formatted="false">"Reproducir"</string>
+    <string name="ui_grabar" formatted="false">"●  Grabar"</string>
+    <string name="ui_nombre" formatted="false">"Nombre"</string>
+    <string name="ui_guardar" formatted="false">"Guardar"</string>
+    <string name="ui_volver" formatted="false">"Volver"</string>
+    <string name="ui_slider_title">"%1$s  "</string>
+    <string name="ui_mezclador_2" formatted="false">"Mezclador · "</string>
+    <string name="ui_balance" formatted="false">"Balance"</string>
+    <string name="ui_paneo" formatted="false">"Paneo"</string>
+    <string name="ui_voz_original" formatted="false">"Voz original"</string>
+    <string name="ui_natural" formatted="false">"Natural"</string>
+    <string name="ui_presente" formatted="false">"Presente"</string>
+    <string name="ui_coro" formatted="false">"Coro"</string>
+    <string name="ui_cadena" formatted="false">"Cadena"</string>
+    <string name="ui_envio_a_reverb" formatted="false">"Envío a reverb"</string>
+    <string name="ui_comparar_con_voz_original" formatted="false">"Comparar con voz original"</string>
+    <string name="ui_volumen_maestro" formatted="false">"Volumen maestro"</string>
+    <string name="ui_limitador_estereo_activo_techo_de_muestra_1_dbfs" formatted="false">"Limitador estéreo activo · techo de muestra −1 dBFS"</string>
+    <string name="ui_se_necesita_el_microfono_para_identificar_la_ruta_de" formatted="false">"Se necesita el micrófono para identificar la ruta de grabación."</string>
+    <string name="ui_para_la_medicion_automatica_acerca_el_microfono_al_altavoz" formatted="false">"Para la medición automática, acerca el micrófono al altavoz o a un auricular. Se emitirán cinco señales breves."</string>
+    <string name="ui_medir_con_el_microfono" formatted="false">"Medir con el micrófono"</string>
+    <string name="ui_con_bluetooth_tambien_puedes_estimar_el_ajuste_tocando_ocho" formatted="false">"Con Bluetooth, también puedes estimar el ajuste tocando ocho veces al ritmo de los audífonos."</string>
+    <string name="ui_calibrar_por_toques" formatted="false">"Calibrar por toques"</string>
+    <string name="ui_marcar_pulso" formatted="false">"Marcar pulso · "</string>
+    <string name="ui_escuchando_senales" formatted="false">"Escuchando señales…"</string>
+    <string name="ui_bpm_negra_con_puntillo" formatted="false">"BPM · negra con puntillo"</string>
+    <string name="ui_bpm_negra" formatted="false">"BPM · negra"</string>
+    <string name="ui_click_durante_la_sesion" formatted="false">"Click durante la sesión"</string>
+    <string name="ui_menor_natural" formatted="false">"Menor natural"</string>
+    <string name="ui_mayor" formatted="false">"Mayor"</string>
+    <string name="ui_ajuste_de_futuras_tomas_ms" formatted="false">"Ajuste de futuras tomas (ms)"</string>
+    <string name="ui_un_valor_negativo_adelanta_la_toma" formatted="false">"Un valor negativo adelanta la toma."</string>
+    <string name="ui_aplicar_tempo_y_ajuste" formatted="false">"Aplicar tempo y ajuste"</string>
+    <string name="ui_punto_de_corte" formatted="false">"Punto de corte  "</string>
+    <string name="ui_punto_de_corte_2" formatted="false">"Punto de corte"</string>
+    <string name="ui_10_ms" formatted="false">"−10 ms"</string>
+    <string name="ui_10_ms_2" formatted="false">"+10 ms"</string>
+    <string name="ui_recortar_antes_del_cursor" formatted="false">"Recortar antes del cursor"</string>
+    <string name="ui_recortar_despues_del_cursor" formatted="false">"Recortar después del cursor"</string>
+    <string name="ui_dividir_aqui" formatted="false">"Dividir aquí"</string>
+    <string name="ui_ganancia" formatted="false">"Ganancia  "</string>
+    <string name="ui_ganancia_de_toma" formatted="false">"Ganancia de toma"</string>
+    <string name="ui_normalizar_a_1_dbfs" formatted="false">"Normalizar a −1 dBFS"</string>
+    <string name="ui_escuchar_pista_sola" formatted="false">"Escuchar pista sola"</string>
+    <string name="ui_restaurar_voz_original" formatted="false">"Restaurar voz original"</string>
+    <string name="ui_toma_original" formatted="false">"Toma original"</string>
+    <string name="ui_fundidos_de_20_ms" formatted="false">"Fundidos de 20 ms"</string>
+    <string name="ui_inicio_en_la_sesion_ms" formatted="false">"Inicio en la sesión (ms)"</string>
+    <string name="ui_mover_toma" formatted="false">"Mover toma"</string>
+    <string name="ui_eliminar_toma" formatted="false">"Eliminar toma"</string>
+    <string name="ui_tercera_superior" formatted="false">"Tercera superior"</string>
+    <string name="ui_tercera_inferior" formatted="false">"Tercera inferior"</string>
+    <string name="ui_quinta_superior" formatted="false">"Quinta superior"</string>
+    <string name="ui_quinta_inferior" formatted="false">"Quinta inferior"</string>
+    <string name="ui_octava_superior" formatted="false">"Octava superior"</string>
+    <string name="ui_octava_inferior" formatted="false">"Octava inferior"</string>
+    <string name="ui_intensidad" formatted="false">"Intensidad "</string>
+    <string name="ui_intensidad_del_efecto" formatted="false">"Intensidad del efecto"</string>
+    <string name="ui_limpieza" formatted="false">"Limpieza"</string>
+    <string name="ui_clasica" formatted="false">"Clásica"</string>
+    <string name="ui_rnnoise_0_2" formatted="false">"RNNoise 0.2"</string>
+    <string name="ui_escuchar_clasica_y_0_2" formatted="false">"Escuchar clásica y 0.2"</string>
+    <string name="ui_reducir_ruido" formatted="false">"Reducir ruido"</string>
+    <string name="ui_afinar_en" formatted="false">"Afinar en "</string>
+    <string name="ui_menor" formatted="false">" menor"</string>
+    <string name="ui_mayor_2" formatted="false">" mayor"</string>
+    <string name="ui_armonia" formatted="false">"Armonía"</string>
+    <string name="ui_crear_voz_en_otra_pista" formatted="false">"Crear voz en otra pista"</string>
+    <string name="ui_armonizar_todas_las_pistas_libres" formatted="false">"Armonizar todas las pistas libres"</string>
+    <string name="ui_la_nueva_voz_sigue_la_tonalidad_y_los_acordes" formatted="false">"La nueva voz sigue la tonalidad y los acordes de piano del tramo."</string>
+    <string name="ui_mp3" formatted="false">"MP3"</string>
+    <string name="ui_wav_48_khz" formatted="false">"WAV · 48 kHz"</string>
+    <string name="ui_proyecto_editable" formatted="false">"Proyecto editable"</string>
+    <string name="ui_mezcla_completa" formatted="false">"Mezcla completa"</string>
+    <string name="ui_estereo" formatted="false">"Estéreo"</string>
+    <string name="ui_mono" formatted="false">"Mono"</string>
+    <string name="ui_bitrate">"%1$d kb/s"</string>
+    <string name="ui_normalizar_para_streaming" formatted="false">"Normalizar para streaming"</string>
+    <string name="ui_objetivo_14_lufs_el_techo_de_1_dbtp_tiene" formatted="false">"Objetivo −14 LUFS. El techo de −1 dBTP tiene prioridad."</string>
+    <string name="ui_incluye_voces_base_piano_y_ajustes_de_mezcla" formatted="false">"Incluye voces, base, piano y ajustes de mezcla."</string>
+    <string name="ui_elegir_destino" formatted="false">"Elegir destino"</string>
+    <string name="ui_dbfs" formatted="false">"−∞ dBFS"</string>
+    <string name="ui_entrada" formatted="false">"Entrada · "</string>
+    <string name="ui_nivel_de_entrada" formatted="false">"Nivel de entrada"</string>
+    <string name="ui_saturacion_detectada_alejate_un_poco_del_microfono" formatted="false">"Saturación detectada. Aléjate un poco del micrófono."</string>
+    <string name="ui_cuenta_previa_de_un_compas" formatted="false">"Cuenta previa de un compás"</string>
+    <string name="ui_elige_un_compas_para_activar_la_cuenta_previa" formatted="false">"Elige un compás para activar la cuenta previa."</string>
+    <string name="ui_preescucha" formatted="false">"Preescucha"</string>
+    <string name="ui_s" formatted="false">" s"</string>
+    <string name="ui_escucha_el_tramo_anterior_al_cursor_la_toma_empieza" formatted="false">"Escucha el tramo anterior al cursor. La toma empieza en el cursor."</string>
+    <string name="ui_finalizar_prueba" formatted="false">"Finalizar prueba"</string>
+    <string name="ui_probar_nivel" formatted="false">"Probar nivel"</string>
+    <string name="ui_do" formatted="false">"Do"</string>
+    <string name="ui_do_2" formatted="false">"Do♯"</string>
+    <string name="ui_re" formatted="false">"Re"</string>
+    <string name="ui_mi" formatted="false">"Mi♭"</string>
+    <string name="ui_mi_2" formatted="false">"Mi"</string>
+    <string name="ui_fa" formatted="false">"Fa"</string>
+    <string name="ui_fa_2" formatted="false">"Fa♯"</string>
+    <string name="ui_sol" formatted="false">"Sol"</string>
+    <string name="ui_la" formatted="false">"La♭"</string>
+    <string name="ui_la_2" formatted="false">"La"</string>
+    <string name="ui_si" formatted="false">"Si♭"</string>
+    <string name="ui_si_2" formatted="false">"Si"</string>
+    <string name="ui_toma" formatted="false">"Toma"</string>
+    <string name="ui_sesion_vocal" formatted="false">"Sesión vocal"</string>
+    <string name="ui_cambio_la_ruta_de_audio_comprueba_el_ajuste_de" formatted="false">"Cambió la ruta de audio. Comprueba el ajuste de los audífonos."</string>
+    <string name="ui_no_se_pudo_abrir_la_sesion" formatted="false">"No se pudo abrir la sesión."</string>
+    <string name="ui_error_al_crear" formatted="false">"Error al crear"</string>
+    <string name="ui_error_al_guardar" formatted="false">"Error al guardar"</string>
+    <string name="ui_coloca_el_cursor_dentro_de_la_toma" formatted="false">"Coloca el cursor dentro de la toma."</string>
+    <string name="ui_no_se_pudo_completar_la_operacion" formatted="false">"No se pudo completar la operación."</string>
+    <string name="ui_analizando_nivel" formatted="false">"Analizando nivel"</string>
+    <string name="ui_la_toma_esta_en_silencio" formatted="false">"La toma está en silencio."</string>
+    <string name="ui_las_cinco_pistas_ya_tienen_voces_en_ese_tramo" formatted="false">"Las cinco pistas ya tienen voces en ese tramo."</string>
+    <string name="ui_procesando_la_voz" formatted="false">"Procesando la voz"</string>
+    <string name="ui_voz_limpia" formatted="false">"Voz limpia"</string>
+    <string name="ui_voz_afinada" formatted="false">"Voz afinada"</string>
+    <string name="ui_saved_clip">"%1$s guardada."</string>
+    <string name="ui_generando_armonias_por_turnos" formatted="false">"Generando armonías por turnos"</string>
+    <string name="ui_armonia_2" formatted="false">"Armonía "</string>
+    <string name="ui_armonias_creadas" formatted="false">"Armonías creadas: "</string>
+    <string name="ui_abriendo_microfono" formatted="false">"Abriendo micrófono"</string>
+    <string name="ui_microfono_no_disponible" formatted="false">"Micrófono no disponible"</string>
+    <string name="ui_selecciona_una_pista_de_voz" formatted="false">"Selecciona una pista de voz."</string>
+    <string name="ui_anade_una_toma_o_una_nota_de_piano" formatted="false">"Añade una toma o una nota de piano."</string>
+    <string name="ui_ms" formatted="false">" ms"</string>
+    <string name="ui_bluetooth_activo_los_audifonos_con_cable_reducen_el_retardo" formatted="false">"Bluetooth activo. Los audífonos con cable reducen el retardo al cantar."</string>
+    <string name="ui_audio_interrumpido_se_conservo_la_parte_capturada" formatted="false">"Audio interrumpido. Se conservó la parte capturada."</string>
+    <string name="ui_no_se_pudo_iniciar_la_grabacion" formatted="false">"No se pudo iniciar la grabación."</string>
+    <string name="ui_toma_guardada_la_guia_tuvo_un_salto_durante_la" formatted="false">"Toma guardada. La guía tuvo un salto durante la grabación."</string>
+    <string name="ui_cuenta_previa_cancelada" formatted="false">"Cuenta previa cancelada."</string>
+    <string name="ui_no_se_pudo_finalizar_la_toma" formatted="false">"No se pudo finalizar la toma."</string>
+    <string name="ui_grabando" formatted="false">"Grabando"</string>
+    <string name="ui_toma_guardada" formatted="false">"Toma guardada"</string>
+    <string name="ui_se_interrumpio_la_prueba_de_nivel" formatted="false">"Se interrumpió la prueba de nivel."</string>
+    <string name="ui_exportando" formatted="false">"Exportando"</string>
+    <string name="ui_no_se_pudo_verificar_el_pico_real_del_mp3" formatted="false">"No se pudo verificar el pico real del MP3."</string>
+    <string name="ui_exportacion_guardada" formatted="false">"Exportación guardada."</string>
+    <string name="ui_abriendo_proyecto" formatted="false">"Abriendo proyecto"</string>
+    <string name="ui_proyecto_abierto" formatted="false">"Proyecto abierto."</string>
+    <string name="ui_preparando_comparacion" formatted="false">"Preparando comparación"</string>
+    <string name="ui_a_limpieza_clasica" formatted="false">"A · Limpieza clásica"</string>
+    <string name="ui_b_rnnoise_0_2" formatted="false">"B · RNNoise 0.2"</string>
+    <string name="ui_a_voz_original" formatted="false">"A · Voz original"</string>
+    <string name="ui_b_cadena_vocal" formatted="false">"B · Cadena vocal"</string>
+    <string name="ui_se_interrumpio_la_escucha" formatted="false">"Se interrumpió la escucha."</string>
+    <string name="ui_comparacion_terminada" formatted="false">"Comparación terminada."</string>
+    <string name="ui_fallo_la_comparacion" formatted="false">"Falló la comparación."</string>
+    <string name="ui_preparando_la_base" formatted="false">"Preparando la base"</string>
+    <string name="ui_instrumental" formatted="false">"Instrumental"</string>
+    <string name="ui_base_importada" formatted="false">"Base importada."</string>
+    <string name="ui_android_no_identifico_la_entrada_y_salida_usa_el" formatted="false">"Android no identificó la entrada y salida. Usa el ajuste manual."</string>
+    <string name="ui_calibrando" formatted="false">"Calibrando"</string>
+    <string name="ui_el_audio_se_interrumpio_repite_la_prueba" formatted="false">"El audio se interrumpió. Repite la prueba."</string>
+    <string name="ui_prueba_terminada_repite_y_toca_siguiendo_el_pulso" formatted="false">"Prueba terminada. Repite y toca siguiendo el pulso."</string>
+    <string name="ui_error_de_calibracion" formatted="false">"Error de calibración"</string>
+    <string name="ui_se_interrumpio_la_medicion" formatted="false">"Se interrumpió la medición."</string>
+    <string name="ui_midiendo_desfase" formatted="false">"Midiendo desfase"</string>
+    <string name="ui_los_toques_son_irregulares_repite_la_prueba" formatted="false">"Los toques son irregulares. Repite la prueba."</string>
+    <string name="ui_ajuste_guardado_para" formatted="false">"Ajuste guardado para "</string>
+    <string name="ui_linea_de_tiempo" formatted="false">", línea de tiempo"</string>
+    <string name="ui_seleccionar_toma" formatted="false">"Seleccionar toma"</string>
+    <string name="ui_mover_un_paso_atras" formatted="false">"Mover un paso atrás"</string>
+    <string name="ui_mover_un_paso_adelante" formatted="false">"Mover un paso adelante"</string>
+    <string name="ui_recortar" formatted="false">"Recortar"</string>
+    <string name="ui_seleccionar_nota" formatted="false">"Seleccionar nota"</string>
+    <string name="ui_alargar_un_pulso" formatted="false">"Alargar un pulso"</string>
+    <string name="ui_acortar_un_pulso" formatted="false">"Acortar un pulso"</string>
+    <string name="ui_no_se_pudo_guardar_la_forma_de_onda" formatted="false">"No se pudo guardar la forma de onda."</string>
+    <string name="ui_no_se_pudo_abrir_el_archivo_de_audio" formatted="false">"No se pudo abrir el archivo de audio."</string>
+    <string name="ui_memoria_insuficiente" formatted="false">"Memoria insuficiente."</string>
+    <string name="ui_espacio_insuficiente_al_guardar_audio" formatted="false">"Espacio insuficiente al guardar audio."</string>
+    <string name="ui_la_toma_supera_la_capacidad_de_wav" formatted="false">"La toma supera la capacidad de WAV."</string>
+    <string name="ui_error_al_escribir_wav" formatted="false">"Error al escribir WAV."</string>
+    <string name="ui_android_no_pudo_abrir_el_dispositivo_de_audio" formatted="false">"Android no pudo abrir el dispositivo de audio."</string>
+    <string name="ui_no_se_pudo_iniciar_el_audio" formatted="false">"No se pudo iniciar el audio."</string>
+    <string name="ui_error_al_guardar_2" formatted="false">"Error al guardar."</string>
+    <string name="ui_hay_una_toma_en_curso" formatted="false">"Hay una toma en curso."</string>
+    <string name="ui_sesion_invalida" formatted="false">"Sesión inválida."</string>
+    <string name="ui_piano_incompleto" formatted="false">"Piano incompleto."</string>
+    <string name="ui_faltan_las_muestras_de_piano" formatted="false">"Faltan las muestras de piano."</string>
+    <string name="ui_configuracion_de_mezcla_invalida" formatted="false">"Configuración de mezcla inválida."</string>
+    <string name="ui_transporte_ocupado" formatted="false">"Transporte ocupado."</string>
+    <string name="ui_mezcla_vacia_u_ocupada" formatted="false">"Mezcla vacía u ocupada."</string>
+    <string name="ui_error_al_medir_lufs" formatted="false">"Error al medir LUFS."</string>
+    <string name="ui_error_al_iniciar_mp3" formatted="false">"Error al iniciar MP3."</string>
+    <string name="ui_error_mp3" formatted="false">"Error MP3."</string>
+    <string name="ui_no_se_pudo_completar_la_exportacion" formatted="false">"No se pudo completar la exportación."</string>
+    <string name="ui_selecciona_una_toma_2" formatted="false">"Selecciona una toma."</string>
+    <string name="ui_toma_incompleta" formatted="false">"Toma incompleta."</string>
+    <string name="ui_no_se_pudo_guardar_el_efecto" formatted="false">"No se pudo guardar el efecto."</string>
+    <string name="ui_frecuencia_de_la_base_invalida" formatted="false">"Frecuencia de la base inválida."</string>
+    <string name="ui_el_archivo_esta_vacio" formatted="false">"El archivo está vacío."</string>
+    <string name="ui_pcm_incompleto" formatted="false">"PCM incompleto."</string>
+    <string name="ui_falta_espacio_para_la_base" formatted="false">"Falta espacio para la base."</string>
+    <string name="ui_audio_incompleto" formatted="false">"Audio incompleto."</string>
+    <string name="ui_app_name" formatted="false">"Voice DAW"</string>
+    <string name="ui_avisos_hablados">Avisos hablados sin TalkBack</string>
+    <string name="ui_voz_con_audifonos">Usa audífonos para que el micrófono no grabe el aviso. Se usa una voz española instalada en el teléfono.</string>
+    <string name="ui_sin_voz_local">No hay una voz española local disponible. Los avisos visuales y la vibración siguen activos.</string>
+    <string name="track_volume">"Volumen"</string>
+    <string name="take_more">"Más"</string>
+    <string name="trim_handles">"Usar bordes de recorte"</string>
+    <string name="fade_handles">"Usar tiradores de fundido"</string>
+    <string name="ruler_seconds">"Seg."</string>
+    <string name="ruler_bars">"Compás"</string>
+    <string name="loop_title">"Bucle A–B"</string>
+    <string name="loop_on">"Bucle A–B ✓"</string>
+    <string name="loop_guide">"Toca la regla o un carril para colocar el cursor. Marca A y B en dos visitas a este panel. El imán ajusta las marcas. B debe quedar al menos 10 ms después de A. También puedes activar directamente el tramo propuesto de un compás. En tiempo libre se propone un segundo."</string>
+    <string name="loop_range">"A  %1$s     B  %2$s"</string>
+    <string name="loop_set_a">"Marcar A en el cursor"</string>
+    <string name="loop_set_b">"Marcar B en el cursor"</string>
+    <string name="loop_enable">"Activar bucle"</string>
+    <string name="loop_disable">"Desactivar bucle"</string>
+    <string name="passes_title">"Pasadas"</string>
+    <string name="pass_guide">"Cada vuelta conserva su audio. Al elegir una pasada se carga su grabación original con toda su duración. Puedes deshacer esta elección."</string>
+    <string name="pass_active">"En la mezcla suena la pasada %1$d de %2$d."</string>
+    <string name="pass_number">"Número de pasada"</string>
+    <string name="pass_use">"Usar esta pasada"</string>
+    <string name="handles_title">"Tiradores"</string>
+    <string name="handles_edges">"Recorte"</string>
+    <string name="handles_fades">"Fundido"</string>
+    <string name="help_listen">"«Reproducir» empieza en el cursor o en A si el bucle está activo. «Deshacer» y «Rehacer» recuperan los últimos cambios incluso después de cerrar y volver a abrir la sesión en este teléfono."</string>
+    <string name="help_export">"«Exportar» guarda la mezcla en MP3 o WAV, o el proyecto editable como respaldo. Vuelve a estas guías desde el menú ⋮ y «Ayuda»."</string>
+    <string name="help_solo">"Selecciona un carril y pulsa el icono de auriculares («Solo») para escucharlo por separado. La papelera («Eliminar») quita la toma seleccionada; recupérala con «Deshacer» en el aviso o en la parte superior."</string>
+    <string name="help_mix">"En «Mezclador» (icono de deslizadores, junto a la pista) ajustas el paneo, la cadena vocal, la reverb y el volumen maestro. «Comparar con voz original» iguala el nivel de ambas versiones. El limitador controla los picos de la mezcla."</string>
+    <string name="help_backup">"«Proyecto editable» guarda las voces, pasadas, base, piano y ajustes en un ZIP. Para abrirlo en otro teléfono, abre el menú ⋮ y elige «Importar proyecto». El historial de Deshacer se guarda en el teléfono de origen."</string>
+    <string name="help_loop">"Ensaya y graba por pasadas"</string>
+    <string name="help_loop_body">"Mantén pulsado el botón de bucle de la barra inferior (o elige «Editar bucle A–B» en el menú ⋮). Marca el principio y el final con el cursor; luego un toque en el botón activa o desactiva el bucle. «Reproducir» repite el tramo. «Grabar» conserva las vueltas en una sola toma. Para cambiar la que suena, selecciona la toma y abre «Más» y «Pasadas»."</string>
+    <string name="space_title">Liberar espacio</string>
+    <string name="space_checking">Calculando espacio recuperable…</string>
+    <string name="space_working">Liberando espacio…</string>
+    <string name="space_detail">Se revisan los audios y las formas de onda de esta sesión. Se conservan los originales, las pasadas y los archivos necesarios para Deshacer, Rehacer o recuperar una grabación pendiente.</string>
+    <string name="space_found">Archivos sin uso: %1$d · %2$s recuperables.</string>
+    <string name="space_confirm">Borrar archivos sin uso</string>
+    <string name="space_empty">Esta sesión está al día. No hay archivos sin uso.</string>
+    <string name="space_result">Archivos eliminados: %1$d · %2$s liberados.</string>
+    <string name="space_failed">Archivos que siguen pendientes: %1$d.</string>
+    <string name="space_unreadable">No se pudo verificar la sesión completa y su historial. Vuelve a intentarlo.</string>
+    <string name="space_retry">Volver a revisar</string>
+    <string name="view_zoom">Zoom</string>
+    <string name="snap_mode">Imán · %1$s</string>
+    <string name="session_delete_title">Eliminar sesión</string>
+    <string name="session_delete_choose">Elige la sesión que quieres eliminar.</string>
+    <string name="session_unreadable">Sesión ilegible · %1$s</string>
+    <string name="session_current">%1$s · Abierta · %2$s</string>
+    <string name="session_delete_confirm">Se borrarán las tomas, la base y el historial de «%1$s» de este teléfono. Las copias guardadas aparte se conservan.</string>
+    <string name="session_delete_cancel">Cancelar</string>
+    <string name="session_delete_action">Eliminar definitivamente</string>
+    <string name="session_deleting">Eliminando sesión…</string>
+    <string name="session_deleted">Sesión eliminada</string>
+    <string name="session_delete_incomplete">Sesión retirada. Se volverá a intentar liberar el espacio al abrir la aplicación.</string>
+    <string name="session_delete_error">No se pudo eliminar la sesión.</string>
+    <string name="backup_title">Copias automáticas</string>
+    <string name="backup_detail">Android programa una copia diaria de las sesiones. Para recuperar una, usa Sesiones → Importar proyecto y elige su ZIP.</string>
+    <string name="backup_location_hint">Para recuperar tus sesiones si pierdes el teléfono, elige una carpeta sincronizada o guarda los ZIP también en otro dispositivo.</string>
+    <string name="backup_folder">Carpeta elegida · %1$s</string>
+    <string name="backup_enabled">Copia diaria activada</string>
+    <string name="backup_disabled">Copia diaria desactivada</string>
+    <string name="backup_last">Última comprobación completa · %1$s</string>
+    <string name="backup_failed">La última copia quedó incompleta. Comprueba el acceso y el espacio disponible de la carpeta y vuelve a intentarlo.</string>
+    <string name="backup_writing">Guardando copias…</string>
+    <string name="backup_choose">Elegir carpeta</string>
+    <string name="backup_change">Cambiar carpeta</string>
+    <string name="backup_now">Copiar ahora</string>
+    <string name="backup_enable">Activar copia diaria</string>
+    <string name="backup_disable">Desactivar copia diaria</string>
+    <string name="backup_folder_error">No se pudo usar esa carpeta. Elige una carpeta con acceso de escritura.</string>
+    <string name="loop_edit">Editar bucle A–B</string>
+    <string name="clip_deleted">Toma eliminada</string>
+    <string name="empty_session_hint">Sesión vacía. Pulsa el botón rojo de grabar para tu primera toma, o elige Base para importar un acompañamiento.</string>
+    <string name="theme_title">Apariencia</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="backup_schedule_error">Android no pudo programar la copia.</string>
+    <string name="guide_control">Volumen de la guía de grabación</string>
+    <string name="guide_level">Guía de grabación · %1$d %%</string>
+    <string name="guide_help">Controla las voces, la base, el piano, el click y la cuenta previa mientras grabas. En cero grabas en silencio. La mezcla y la exportación mantienen su volumen.</string>
+    <string name="guide_protect">Reducir eco del altavoz</string>
+    <string name="guide_protect_help">Con altavoz o salida desconocida, limita la guía al %1$d %% y reduce el retorno que se detecte al terminar. Puedes recuperar el original en Editar. Para cantar, usa audífonos con cable.</string>
+    <string name="guide_checking_output">Comprobando la salida de audio…</string>
+    <string name="guide_warning_title">Evita grabar la guía</string>
+    <string name="guide_speaker">El micrófono puede captar las voces y el click del altavoz. Para evitarlo, conecta audífonos y vuelve a pulsar Grabar.</string>
+    <string name="guide_unknown">Android no identificó la salida. Si oyes la guía por el altavoz, el micrófono puede volver a grabarla.</string>
+    <string name="guide_unknown_short">Salida sin identificar</string>
+    <string name="guide_prompt_protected">Guía al %1$d %% con reducción de eco. Se conservará la toma original.</string>
+    <string name="guide_prompt_plain">Guía al %1$d %% sin reducción de eco. Puedes activarla en Preparar grabación.</string>
+    <string name="guide_continue">Grabar con guía al %1$d %%</string>
+    <string name="guide_silent">Grabar sin guía</string>
+    <string name="guide_during">Guía %1$d %% · %2$s</string>
+    <string name="guide_checking">Comprobando si la guía entró en la toma…</string>
+    <string name="guide_detected">El micrófono pudo captar la guía. Se conservó el original. Escucha la pista en Solo y prueba con audífonos.</string>
+    <string name="guide_clean_label">Voz con eco reducido</string>
+    <string name="guide_cleaned">Se redujo el retorno de la guía. Escucha la pista en Solo. Para deshacerlo, elige Editar → Restaurar voz original.</string>
+    <string name="guide_failed">Toma guardada. No se pudo comprobar el retorno. Se conservó la voz original.</string>
+    <string name="guide_route_changed">Cambió la salida. Se silenció la guía para proteger la grabación.</string>
+    <string name="calibration_quality">%1$d de %2$d mediciones coinciden. Diferencia máxima entre ellas de %3$d ms.</string>
+    <string name="calibration_clear">Quitar ajuste de esta conexión</string>
+    <string name="calibration_removed">Se quitó el ajuste de esta conexión.</string>
+    <string name="calibration_hint">La calibración sincroniza las próximas tomas. Para que el micrófono no capte la guía, usa audífonos o baja la guía en Preparar grabación.</string>
+</resources>

@@ -1,0 +1,31 @@
+# Compilación y estado del IDE
+.gradle/
+.kotlin/
+.idea/
+**/build/
+**/.cxx/
+*.iml
+local.properties
+*.log
+
+# Material de firma: nunca se sube
+firma-local/
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+
+# APK y salidas generadas
+entregas/
+*.apk
+*.aab
+*.idsig
+output/
+verificacion/
+
+# Archivos pesados de apoyo (se descargan aparte, ver README)
+herramientas/
+
+# El wrapper de Gradle sí se versiona
+!gradle/wrapper/gradle-wrapper.jar

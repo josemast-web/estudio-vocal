@@ -1,0 +1,32 @@
+package local.estudiovocal
+
+internal fun localizedAudioMessage(message:String):String=when(message){
+    "ev_ui_no_se_pudo_abrir_el_archivo_de_audio"->tr(R.string.ui_no_se_pudo_abrir_el_archivo_de_audio)
+    "ev_ui_memoria_insuficiente"->tr(R.string.ui_memoria_insuficiente)
+    "ev_ui_espacio_insuficiente_al_guardar_audio"->tr(R.string.ui_espacio_insuficiente_al_guardar_audio)
+    "ev_ui_la_toma_supera_la_capacidad_de_wav"->tr(R.string.ui_la_toma_supera_la_capacidad_de_wav)
+    "ev_ui_error_al_escribir_wav"->tr(R.string.ui_error_al_escribir_wav)
+    "ev_ui_android_no_pudo_abrir_el_dispositivo_de_audio"->tr(R.string.ui_android_no_pudo_abrir_el_dispositivo_de_audio)
+    "ev_ui_no_se_pudo_iniciar_el_audio"->tr(R.string.ui_no_se_pudo_iniciar_el_audio)
+    "ev_ui_error_al_guardar_2"->tr(R.string.ui_error_al_guardar_2)
+    "ev_ui_hay_una_toma_en_curso"->tr(R.string.ui_hay_una_toma_en_curso)
+    "ev_ui_sesion_invalida"->tr(R.string.ui_sesion_invalida)
+    "ev_ui_piano_incompleto"->tr(R.string.ui_piano_incompleto)
+    "ev_ui_faltan_las_muestras_de_piano"->tr(R.string.ui_faltan_las_muestras_de_piano)
+    "ev_ui_configuracion_de_mezcla_invalida"->tr(R.string.ui_configuracion_de_mezcla_invalida)
+    "ev_ui_transporte_ocupado"->tr(R.string.ui_transporte_ocupado)
+    "ev_ui_mezcla_vacia_u_ocupada"->tr(R.string.ui_mezcla_vacia_u_ocupada)
+    "ev_ui_error_al_medir_lufs"->tr(R.string.ui_error_al_medir_lufs)
+    "ev_ui_error_al_iniciar_mp3"->tr(R.string.ui_error_al_iniciar_mp3)
+    "ev_ui_error_mp3"->tr(R.string.ui_error_mp3)
+    "ev_ui_no_se_pudo_completar_la_exportacion"->tr(R.string.ui_no_se_pudo_completar_la_exportacion)
+    "ev_ui_selecciona_una_toma_2"->tr(R.string.ui_selecciona_una_toma_2)
+    "ev_ui_toma_incompleta"->tr(R.string.ui_toma_incompleta)
+    "ev_ui_no_se_pudo_guardar_el_efecto"->tr(R.string.ui_no_se_pudo_guardar_el_efecto)
+    "ev_ui_frecuencia_de_la_base_invalida"->tr(R.string.ui_frecuencia_de_la_base_invalida)
+    "ev_ui_el_archivo_esta_vacio"->tr(R.string.ui_el_archivo_esta_vacio)
+    "ev_ui_pcm_incompleto"->tr(R.string.ui_pcm_incompleto)
+    "ev_ui_falta_espacio_para_la_base"->tr(R.string.ui_falta_espacio_para_la_base)
+    "ev_ui_audio_incompleto"->tr(R.string.ui_audio_incompleto)
+    else->message
+}

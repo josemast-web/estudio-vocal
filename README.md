@@ -1,0 +1,50 @@
+# Estudio Vocal
+
+App Android para grabar y producir voces por pistas: grabación sobre guía (piano, base y click), calibración de latencia, edición de tomas, armonización y exportación. Funciona sin cuenta y sin conexión a Internet.
+
+La interfaz está escrita en Kotlin (AndroidX) y el motor de audio en C++ con Oboe. La guía de uso completa está en [LEEME.txt](LEEME.txt) y las licencias de terceros en [COMPONENTES.txt](COMPONENTES.txt).
+
+## Requisitos
+
+- Android 9 o posterior (ARM64 y ARM de 32 bits)
+- Android Studio con su JDK, Android SDK y NDK/CMake
+
+## Clonar
+
+Las bibliotecas nativas están como submódulos de git:
+
+```powershell
+git clone --recurse-submodules <url-del-repo>
+```
+
+Si ya clonaste sin submódulos: `git submodule update --init`.
+
+### Modelo de RNNoise v0.2
+
+`app/src/main/cpp/rnnoise2` necesita los archivos del modelo (`src/rnnoise_data*.c/h` y `models/`), que no vienen en el repositorio de Xiph. Descárgalos dentro de esa carpeta con el script oficial:
+
+```bash
+cd app/src/main/cpp/rnnoise2
+./download_model.sh
+```
+
+## Compilar
+
+```powershell
+.\compilar.ps1 -ConInternet   # primera vez, descarga dependencias de Gradle
+.\compilar.ps1                # compilaciones siguientes, sin conexión
+.\firmar.ps1                  # firma el APK con una clave local en firma-local/
+```
+
+El APK firmado queda en `entregas/`. La carpeta `firma-local/` guarda tu clave y su contraseña protegida con DPAPI: **no se sube al repositorio**. Guarda una copia segura; sin ella no podrás actualizar la app instalada con la misma firma.
+
+## Componentes nativos
+
+| Carpeta en `app/src/main/cpp` | Proyecto | Licencia |
+|---|---|---|
+| `oboe` | Google Oboe 1.11.2 | Apache-2.0 |
+| `rnnoise` | Xiph RNNoise v0.1.1 | BSD-3-Clause |
+| `rnnoise2` | Xiph RNNoise v0.2 | BSD-3-Clause |
+| `ebur128` | libebur128 v1.2.6 | MIT |
+| `stretch`, `signalsmith-linear` | Signalsmith Stretch / Linear | MIT |
+| `lame-3.100` | LAME 3.100 (incluido) | LGPL |
