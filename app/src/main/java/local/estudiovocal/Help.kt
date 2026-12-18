@@ -54,8 +54,8 @@ internal val helpTopics=listOf(
         HelpStep(R.string.ui_crea_armonias,R.string.ui_elige_un_intervalo_en_armonia_y_toca_crear_voz),
         HelpStep(R.string.ui_recupera_la_voz_original,R.string.ui_los_efectos_no_borran_tu_grabacion_en_editar_aparece),
         HelpStep(R.string.ui_mezcla_las_voces,R.string.help_mix),
-        HelpStep(R.string.ui_escribe_notas_y_acordes,R.string.ui_toca_el_carril_piano_y_elige_notas_o_acordes),
-        HelpStep(R.string.ui_alarga_o_acorta_notas,R.string.ui_arrastra_hacia_los_lados_una_nota_del_carril_piano),
+        HelpStep(R.string.help_chords_title,R.string.help_chords_body),
+        HelpStep(R.string.help_length_title,R.string.help_length_body),
         HelpStep(R.string.ui_los_acordes_guian_las_armonias,R.string.ui_cuando_hay_acordes_en_el_carril_piano_las_armonias)
     )),
     HelpTopic(R.string.ui_exportar_respaldo_y_latencia,R.string.ui_guardar_archivos_copiar_el_proyecto_y_corregir_el_retraso,listOf(

@@ -170,7 +170,9 @@ class Studio(app:Application){
         }else c.copy(length=(edge-c.at).coerceIn(1,minOf(min(sourceFrames-c.offset,c.passes?.let{it.offset(it.picked)+it.length(it.picked)-(if(c.dryFile.isEmpty())c.offset else c.dryOffset)}?:Long.MAX_VALUE).coerceAtLeast(1),1_500_000_000L,2_000_000_000L-c.at)))
         edit(changed.copy(fadeIn=min(changed.fadeIn,changed.length),fadeOut=min(changed.fadeOut,changed.length)))
     }
-    fun place(n:Piano){
+    fun placeChord(bar:Int,beat:Int,degree:Int,octave:Int,beats:Int){
+        if(!idle || song.meter==0)return
+        val n=Piano(bar,beat,degree,true,octave,beats)
         val start=n.bar*song.beats+n.beat
         val notes=song.notes.filterNot{it.bar==n.bar&&it.beat==n.beat}.map{old->
             val distance=start-old.bar*song.beats-old.beat
@@ -213,7 +215,7 @@ class Studio(app:Application){
     }
     fun process(mode:Int,steps:Int,strength:Float){
         val c=clip?:return;if(!idle)return
-        val destTrack=if(steps==0)c.track else (0..4).firstOrNull{t->t!=c.track&&song.clips.none{it.track==t&&it.at<c.at+c.length&&it.at+it.length>c.at}}
+        val destTrack=if(steps==0)c.track else song.freeVoiceTracks(c).firstOrNull()
         if(destTrack==null){say(tr(R.string.ui_las_cinco_pistas_ya_tienen_voces_en_ese_tramo));return}
         val name=uuid()+".wav";val output=File(dir,name);val source=File(dir,c.file);val s=song
         job{try{work(tr(R.string.ui_procesando_la_voz)){Native.effect(source.path,output.path,c.offset,c.length,mode,s.root,s.minor,steps,strength,c.at,s.chordData())}
@@ -226,12 +228,12 @@ class Studio(app:Application){
     }
     fun fillHarmonies(){
         val c=clip?:return;if(!idle)return
-        val s=song;val available=(0..4).filter{t->t!=c.track&&s.clips.none{it.track==t&&it.at<c.at+c.length&&it.at+it.length>c.at}}
+        val s=song;val available=s.freeVoiceTracks(c)
         if(available.isEmpty()){say(tr(R.string.ui_las_cinco_pistas_ya_tienen_voces_en_ese_tramo));return}
         job{val prepared=mutableListOf<Clip>();val files=mutableListOf<File>()
             try{work(tr(R.string.ui_generando_armonias_por_turnos)){available.forEachIndexed{i,t->
                 val out=File(dir,uuid()+".wav");files.add(out)
-                Native.effect(File(dir,c.file).path,out.path,c.offset,c.length,1,s.root,s.minor,listOf(2,-2,4,-7)[i],1f,c.at,s.chordData())
+                Native.effect(File(dir,c.file).path,out.path,c.offset,c.length,1,s.root,s.minor,harmonySteps[i],1f,c.at,s.chordData())
                 prepared.add(c.copy(id=uuid(),passes=null,file=out.name,track=t,offset=0,label=tr(R.string.ui_armonia_2)+(i+1),dryFile=c.dryFile.ifEmpty{c.file},dryOffset=if(c.dryFile.isEmpty())c.offset else c.dryOffset))
             }};change(s.copy(clips=s.clips+prepared));say(tr(R.string.ui_armonias_creadas)+prepared.size)}
             catch(e:Exception){files.forEach{it.delete()};throw e}}

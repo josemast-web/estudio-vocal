@@ -37,9 +37,9 @@ internal fun Instrumentation.checkEditor(){
             vm.duplicate(vm.clip!!);checkLine("Duplicar conserva fundidos y archivo",vm.clip!!.at==156000L&&vm.clip!!.fadeOut==12000L&&vm.song.clips.size==2)
             vm.cursor=vm.clip!!.at+12000;vm.cut(2);vm.cut(3);vm.undo()
             checkLine("Dividir, eliminar y deshacer",vm.song.clips.size==3)
-            vm.place(Piano(0,2,2,false,4,4));vm.place(Piano(0,0,0,false,4,4))
-            vm.place(Piano(0,1,1,false,4,4))
-            checkLine("Insertar una nota entre dos limita ambos extremos",vm.song.notes.sortedBy{it.beat}.map{it.beats}==listOf(1,1,4))
+            vm.placeChord(0,2,2,4,4);vm.placeChord(0,0,0,4,4)
+            vm.placeChord(0,1,1,4,4)
+            checkLine("Insertar un acorde entre dos limita ambos extremos",vm.song.notes.sortedBy{it.beat}.map{it.beats}==listOf(1,1,4))
             vm.resizeNote(vm.song.notes.first{it.beat==2},30);checkLine("Límite de 24 y continuación al siguiente compás",vm.song.noteAt(vm.song.frame(3))?.beats==24)
             for(m in listOf(3,4,6)){val s=vm.song.copy(meter=m);check(snapFrame(s.frame(1)-10,s,2)==s.frame(1));check(snapFrame(s.frame(0,1)+10,s,1)==s.frame(0,1))}
             val v=Viewport(0,4.0);val cursor=vm.cursor;v.transform(-.25,2.0,.5,vm.song)

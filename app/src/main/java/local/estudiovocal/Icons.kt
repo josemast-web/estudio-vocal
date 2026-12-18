@@ -32,6 +32,13 @@ private fun icon(name:String,stroke:String="",fill:String="")=ImageVector.Builde
 }.build()
 
 internal object StudioIcons{
+    val Close=icon("close","M6,6l12,12 M6,18L18,6")
+    val Wave=icon("wave","M2,10v4 M6,6v12 M10,3v18 M14,8v8 M18,5v10 M22,10v4")
+    val Down=icon("down","M6,9l6,6l6,-6")
+    val Check=icon("check","M4,12l5,5l11,-11")
+    val Tuning=icon("tuning","M6,3v7a6,6 0 0,0 12,0V3 M12,16v6 M4,3h4 M16,3h4")
+    val Voices=icon("voices","M4,21v-2a5,5 0 0,1 5,-5h2a5,5 0 0,1 5,5v2 M6,7a4,4 0 1,0 8,0a4,4 0 1,0 -8,0 M17,4a3.5,3.5 0 0,1 0,7 M18,14q4,1 4,6")
+    val Music=icon("music","M9,17V6L20,3v12 M9,10l11,-3 M9,17a3.5,3 0 1,1 -7,0a3.5,3 0 1,1 7,0 M20,15a3.5,3 0 1,1 -7,0a3.5,3 0 1,1 7,0")
     val Play=icon("play",fill="M8,5v14l11,-7z")
     val Stop=icon("stop",fill="M6,6h12v12h-12z")
     val Record=icon("record",fill="M5,12a7,7 0 1,0 14,0a7,7 0 1,0 -14,0z")

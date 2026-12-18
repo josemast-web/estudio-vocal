@@ -2,6 +2,8 @@
 
 App Android para grabar y producir voces por pistas: grabación sobre guía (piano, base y click), calibración de latencia, edición de tomas, armonización y exportación. Funciona sin cuenta y sin conexión a Internet.
 
+En la versión 1.9, Piano ofrece los siete acordes de la tonalidad en cifrado americano y conserva las notas de sesiones anteriores. Efectos reúne las opciones Limpiar, Afinar y Armonía, con una vista de las pistas de destino antes de crear voces nuevas. Exportar permite revisar el nombre, la duración y el tamaño estimado del MP3 o WAV antes de guardar. Proyecto conserva la sesión editable en un ZIP.
+
 La interfaz está escrita en Kotlin (AndroidX) y el motor de audio en C++ con Oboe. La guía de uso completa está en [LEEME.txt](LEEME.txt) y las licencias de terceros en [COMPONENTES.txt](COMPONENTES.txt).
 
 ## Requisitos

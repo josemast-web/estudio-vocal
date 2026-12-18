@@ -22,7 +22,6 @@ import kotlin.concurrent.withLock
 import kotlin.math.*
 
 const val RATE = 48000
-val noteNames = listOf(tr(R.string.ui_do),tr(R.string.ui_do_2),tr(R.string.ui_re),tr(R.string.ui_mi),tr(R.string.ui_mi_2),tr(R.string.ui_fa),tr(R.string.ui_fa_2),tr(R.string.ui_sol),tr(R.string.ui_la),tr(R.string.ui_la_2),tr(R.string.ui_si),tr(R.string.ui_si_2))
 fun uuid() = UUID.randomUUID().toString()
 fun timeLabel(frames: Long): String {
     val ms = frames.coerceAtLeast(0) / 48

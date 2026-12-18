@@ -11,7 +11,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.compose.foundation.*
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
@@ -21,12 +20,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.contentDescription
@@ -59,13 +56,14 @@ class MainActivity:ComponentActivity(){
     private var exportOptions=ExportOptions()
     private var exportKind="mp3"
     private var exportTrack=-1
+    private var exportOpen by mutableStateOf(false)
     private var checkingLevel=false
     private val mic=registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()){grants->
         val ok=grants[Manifest.permission.RECORD_AUDIO]==true
         if(ok&&lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.STARTED)){if(checkingLevel)studio.testLevel() else studio.start(true)} else if(!ok)studio.say(tr(R.string.ui_activa_el_permiso_de_microfono_para_grabar_una_voz))
     }
     private val picker=registerForActivityResult(ActivityResultContracts.StartActivityForResult()){r->
-        if(r.resultCode==RESULT_OK)r.data?.data?.let{studio.export(it,exportKind,exportTrack,exportOptions)}
+        if(r.resultCode==RESULT_OK)r.data?.data?.let{exportOpen=false;studio.export(it,exportKind,exportTrack,exportOptions)}
     }
     private val backing=registerForActivityResult(ActivityResultContracts.OpenDocument()){it?.let(studio::importBase)}
     private val opener=registerForActivityResult(ActivityResultContracts.OpenDocument()){it?.let(studio::importProject)}
@@ -80,6 +78,7 @@ class MainActivity:ComponentActivity(){
         backups.ensureSchedule()
         exportKind=savedInstanceState?.getString("format")?:"mp3";exportTrack=savedInstanceState?.getInt("stem",-1)?:-1
         exportOptions=ExportOptions(savedInstanceState?.getInt("ch",2)?:2,savedInstanceState?.getInt("rate",256)?:256,savedInstanceState?.getBoolean("stream")?:false)
+        exportOpen=savedInstanceState?.getBoolean("exportOpen")?:false
         checkingLevel=savedInstanceState?.getBoolean("level_test")?:false
         val helpStart=if(savedInstanceState==null)HelpProgress.pending(this).also{if(it>=0)HelpProgress.done(this,it)} else -1
         Appearance.load(this)
@@ -98,19 +97,22 @@ class MainActivity:ComponentActivity(){
             MaterialTheme(colorScheme=scheme){
             SessionScreen(studio,helpStart,onRecord={test->checkingLevel=test;if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED){if(test)studio.testLevel() else studio.start(true)}else mic.launch(
                 if(android.os.Build.VERSION.SDK_INT>=33)arrayOf(Manifest.permission.RECORD_AUDIO,Manifest.permission.POST_NOTIFICATIONS)else arrayOf(Manifest.permission.RECORD_AUDIO))},
-                save={format,stem,options->exportKind=format;exportTrack=stem;exportOptions=options
-                    val mime=when(format){"mp3"->"audio/mpeg";"wav"->"audio/wav";else->"application/zip"}
-                    val ext=if(format=="proyecto")"vocal.zip" else format
-                    val title=studio.song.name.replace(Regex("[^\\p{L}\\p{N} _-]"),"_")+(if(stem>=0)" - "+trackName(stem) else "")+"."+ext
-                    picker.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).setType(mime).addCategory(Intent.CATEGORY_OPENABLE)
-                        .putExtra(Intent.EXTRA_LOCAL_ONLY,true).putExtra(Intent.EXTRA_TITLE,title))},
+                openExport={exportOpen=true},
                 importBase={backing.launch(arrayOf("audio/*","application/octet-stream"))},open={opener.launch(arrayOf("application/zip","application/octet-stream","application/x-zip-compressed"))},
                 backups=backups,chooseBackupFolder={backupFolder.launch(backups.status.value.folder)})
+            if(exportOpen) ExportDialog(studio,close={exportOpen=false}){spec->
+                exportKind=spec.format.code
+                exportTrack=spec.outputTrack
+                exportOptions=spec.options
+                picker.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).setType(spec.format.mime)
+                    .addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_LOCAL_ONLY,true)
+                    .putExtra(Intent.EXTRA_TITLE,spec.fileName(studio.song)))
+            }
             DisposableEffect(studio.playing){if(studio.playing)window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
                 onDispose{window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)}}
         }}
     }
-    override fun onSaveInstanceState(outState:Bundle){outState.putBoolean("level_test",checkingLevel);outState.putString("format",exportKind);outState.putInt("stem",exportTrack);outState.putInt("ch",exportOptions.channels);outState.putInt("rate",exportOptions.bitrate);outState.putBoolean("stream",exportOptions.streaming);super.onSaveInstanceState(outState)}
+    override fun onSaveInstanceState(outState:Bundle){outState.putBoolean("exportOpen",exportOpen);outState.putBoolean("level_test",checkingLevel);outState.putString("format",exportKind);outState.putInt("stem",exportTrack);outState.putInt("ch",exportOptions.channels);outState.putInt("rate",exportOptions.bitrate);outState.putBoolean("stream",exportOptions.streaming);super.onSaveInstanceState(outState)}
     override fun onStop(){studio.cancelRouteCheck();studio.stopLevel();studio.cancelCalibration();studio.cancelComparison();if(!studio.recording)studio.stop();super.onStop()}
 }
 @Composable internal fun Choice(title:String,value:String,opts:List<String>,select:(Int)->Unit){
@@ -132,7 +134,6 @@ private enum class PanelId(val title:Int){
     edit(R.string.ui_editar_toma),
     settings(R.string.ui_ajustes_musicales),
     effects(R.string.ui_efectos_vocales),
-    exportAudio(R.string.ui_exportar),
     sessions(R.string.ui_abrir_sesion),
     newSong(R.string.ui_nueva_sesion),
     rename(R.string.ui_cambiar_nombre),
@@ -146,7 +147,7 @@ private enum class PanelId(val title:Int){
     passes(R.string.passes_title),
     importProject(R.string.ui_importar_proyecto), none(0), guide(0), topic(0)
 }
-@Composable private fun SessionScreen(vm:Studio,helpStart:Int,onRecord:(Boolean)->Unit,save:(String,Int,ExportOptions)->Unit,
+@Composable private fun SessionScreen(vm:Studio,helpStart:Int,onRecord:(Boolean)->Unit,openExport:()->Unit,
     importBase:()->Unit,open:()->Unit,backups:AutomaticBackups,chooseBackupFolder:()->Unit){
     val s=vm.song
     var dialog by rememberSaveable(stateSaver=androidx.compose.runtime.saveable.Saver<PanelId,String>(
@@ -171,14 +172,12 @@ private enum class PanelId(val title:Int){
     val labelWidth=with(density){(45.sp.toDp()+15.dp).coerceIn(60.dp,96.dp)}
     val laneHeight=with(density){(32.sp.toDp()+16.dp).coerceAtLeast(48.dp)}
     
-    var pianoBounds by remember{mutableStateOf(Rect.Zero)}
-    var chord by rememberSaveable{mutableStateOf(false)}
-    var octave by rememberSaveable{mutableIntStateOf(4)}
-    var duration by rememberSaveable{mutableIntStateOf(1)}
-    fun addNote(degree:Int,pos:Long){
-        if(!vm.idle||s.meter==0)return
-        val tick=(pos/s.beatFrames).roundToInt().coerceIn(0,999*s.beats+s.beats-1)
-        vm.place(Piano(tick/s.beats,tick%s.beats,degree,chord,octave,duration.coerceAtMost(s.beats)))
+    val pianoSelected=vm.track==5 && vm.idle
+    val pinChords=androidx.compose.ui.platform.LocalConfiguration.current.screenHeightDp>=560 && density.fontScale<=1.4f
+    val pianoState=androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    val chords=@Composable{
+        if(s.meter==0)Action(tr(R.string.ui_elegir_compas_para_el_piano),{dialog=PanelId.settings})
+        else pianoState.SaveableStateProvider("chords"){ChordPanel(vm,bounds[5]?:Rect.Zero,start,span)}
     }
     Box(Modifier.fillMaxSize().background(Paper).safeDrawingPadding()){
     Column(Modifier.fillMaxSize()){
@@ -188,14 +187,14 @@ private enum class PanelId(val title:Int){
                 Text(timeLabel(current),color=if(vm.recording)Coral else Ink,fontSize=22.sp,fontWeight=FontWeight.Medium,maxLines=1)
             }
             val musical=meterName(s.meter)+" · "+s.bpm+tr(R.string.ui_bpm)
-            val keyName=noteNames[s.root]+if(s.minor)tr(R.string.ui_m) else tr(R.string.ui_m_2)
+            val keyName=s.keySymbol
             Column(Modifier.clickable(enabled=vm.idle,onClickLabel=tr(R.string.ui_ajustes_musicales)){dialog=PanelId.settings}
                 .heightIn(min=48.dp).padding(horizontal=5.dp),verticalArrangement=Arrangement.Center){
                 Text(musical,color=Aqua,fontSize=13.sp);Text(keyName,color=Muted,fontSize=13.sp)
             }
             IconAction(StudioIcons.Undo,tr(R.string.ui_deshacer),{vm.undo()},vm.idle&&vm.canUndo)
             IconAction(StudioIcons.Redo,tr(R.string.ui_rehacer),{vm.undo(true)},vm.idle&&vm.canRedo)
-            IconAction(StudioIcons.Export,tr(R.string.ui_exportar),{dialog=PanelId.exportAudio},vm.idle)
+            IconAction(StudioIcons.Export,tr(R.string.ui_exportar),openExport,vm.idle)
             Box{IconAction(StudioIcons.More,tr(R.string.ui_sesiones),{menu=true})
                 DropdownMenu(menu,{menu=false}){
                     listOf(PanelId.sessions,PanelId.newSong,PanelId.rename,PanelId.importProject,PanelId.deleteSession,PanelId.backups,PanelId.cleanup).forEach{id->
@@ -257,47 +256,15 @@ private enum class PanelId(val title:Int){
                         }
                     }
                     val modifier=Modifier.weight(1f).height(laneHeight).onGloballyPositioned{
-                        val box=it.boundsInRoot();bounds[t]=box;if(t==5)pianoBounds=box
+                        bounds[t]=it.boundsInRoot()
                     }
                     TimelineLane(vm,t,view,grid,current,modifier,bounds,fades,preview,{preview=it}){dialog=PanelId.edit}
                 };HorizontalDivider(color=Grid,thickness=.5.dp)
             }}
+            if(pianoSelected && !pinChords)chords()
             Column(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(3.dp)){
                 if(s.clips.isEmpty()&&s.notes.isEmpty()&&s.base==null&&vm.idle&&vm.track<5)
                     Text(tr(R.string.empty_session_hint),color=Ink,fontSize=14.sp,modifier=Modifier.fillMaxWidth().background(Panel,RoundedCornerShape(8.dp)).padding(12.dp))
-                if(vm.track==5&&vm.idle){
-                    if(s.meter==0)Action(tr(R.string.ui_elegir_compas_para_el_piano),{dialog=PanelId.settings}) else{
-                        Row(horizontalArrangement=Arrangement.spacedBy(4.dp),verticalAlignment=Alignment.CenterVertically){
-                            Choice("",if(chord)tr(R.string.ui_acordes) else tr(R.string.ui_notas),listOf(tr(R.string.ui_notas),tr(R.string.ui_acordes))){chord=it==1}
-                            Choice(tr(R.string.ui_oct),octave.toString(),(2..6).map{it.toString()}){octave=it+2}
-                            Choice("",duration.coerceAtMost(s.beats).toString()+tr(R.string.ui_pulsos),(1..s.beats).map{tr(R.string.ui_beat_count,it)}){duration=it+1}
-                        }
-                        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(2.dp)){
-                            for(d in 0..6){
-                                var keyBounds by remember{mutableStateOf(Rect.Zero)}
-                                val name=noteNames[(s.root+s.scale[d])%12]
-                                val third=s.midi(d+2,octave)-s.midi(d,octave);val fifth=s.midi(d+4,octave)-s.midi(d,octave)
-                                val label=name+if(!chord)"" else if(fifth==6)"°" else if(third==3)"m" else ""
-                                Box(Modifier.weight(1f).heightIn(min=48.dp).background(Panel,RoundedCornerShape(5.dp)).onGloballyPositioned{keyBounds=it.boundsInRoot()}
-                                    .pointerInput(keyBounds,pianoBounds,start,span,chord,octave,duration,s){var point=Offset.Zero
-                                        detectDragGesturesAfterLongPress(onDragStart={point=keyBounds.topLeft+it},onDragEnd={
-                                            if(pianoBounds.contains(point)){val pos=start+((point.x-pianoBounds.left)/pianoBounds.width*span).toLong();vm.cursor=pos;addNote(d,pos)}
-                                        }){change,delta->change.consume();point+=delta}}
-                                    .clickable{addNote(d,vm.cursor)},contentAlignment=Alignment.Center){Text(label,color=Gold,fontSize=13.sp)}
-                            }
-                        }
-                        val tick=floor(vm.cursor/s.beatFrames).toInt()
-                        // Note under the cursor (anywhere inside its length) can be resized or removed
-                        val here=s.noteAt(vm.cursor)
-                        Row(verticalAlignment=Alignment.CenterVertically){Text(tr(R.string.ui_compas)+(tick/s.beats+1)+tr(R.string.ui_pulso_2)+(tick%s.beats+1),Modifier.weight(1f),color=Muted,fontSize=13.sp)
-                            if(here!=null){
-                                TextButton({vm.resizeNote(here,here.beats-1)},Modifier.semantics{contentDescription=tr(R.string.ui_acortar_nota_un_pulso)},enabled=here.beats>1){Text(tr(R.string.ui_symbol_3),fontSize=18.sp)}
-                                Text(here.beats.toString()+tr(R.string.ui_p),color=Gold,fontSize=13.sp)
-                                TextButton({vm.resizeNote(here,here.beats+1)},Modifier.semantics{contentDescription=tr(R.string.ui_alargar_nota_un_pulso)},enabled=here.beats<vm.noteLimit(here)){Text(tr(R.string.ui_symbol_4),fontSize=18.sp)}
-                            }
-                            Action(tr(R.string.ui_quitar_nota),{here?.let{n->vm.change(s.copy(notes=s.notes.filterNot{it==n}))}},here!=null)}
-                    }
-                }
                 if(vm.track==6)Action(tr(R.string.ui_ajustar_metronomo),{dialog=PanelId.settings},vm.idle)
                 if(vm.track==7&&vm.idle){
                     Text(s.base?.label?:tr(R.string.ui_acompanamiento),color=Ink)
@@ -321,13 +288,14 @@ private enum class PanelId(val title:Int){
                 if(vm.busy.isNotEmpty()){LinearProgressIndicator(Modifier.fillMaxWidth());Text(vm.busy,color=Muted)}
             }
         }
+        if(pianoSelected && pinChords)chords()
         if(vm.recording){
             Text(tr(R.string.guide_during,vm.takeLevel,vm.routeText),color=Muted,fontSize=13.sp,modifier=Modifier.padding(horizontal=12.dp))
             InputMeter(vm)
         }
         if(vm.guideReport.isNotBlank())GuideReport(vm)
         if(vm.leadRemaining>0)Text(tr(R.string.ui_entrada_en)+timeLabel(vm.leadRemaining),color=Gold,modifier=Modifier.padding(horizontal=12.dp))
-        if(vm.track>=5)Text(tr(R.string.ui_para_grabar_selecciona_una_pista_de_voz),color=Muted,modifier=Modifier.padding(horizontal=12.dp),fontSize=13.sp)
+        if(vm.track>=6)Text(tr(R.string.ui_para_grabar_selecciona_una_pista_de_voz),color=Muted,modifier=Modifier.padding(horizontal=12.dp),fontSize=13.sp)
         if(vm.idle){
             vm.clip?.let{c->
                 Row(Modifier.fillMaxWidth().background(Panel).horizontalScroll(rememberScrollState()),horizontalArrangement=Arrangement.SpaceEvenly){
@@ -371,7 +339,6 @@ private enum class PanelId(val title:Int){
         PanelId.edit->vm.clip?.let{EditDialog(vm,it){dialog=PanelId.none}}?:run{LaunchedEffect(Unit){dialog=PanelId.none}}
         PanelId.settings->Settings(vm){dialog=PanelId.none}
         PanelId.effects->Effects(vm){dialog=PanelId.none}
-        PanelId.exportAudio->ExportDialog(vm,{dialog=PanelId.none},save)
         PanelId.sessions->DialogPanel(tr(dialog.title),{dialog=PanelId.none}){vm.projects().forEach{(dir,name)->Action(name,{dialog=PanelId.none;vm.activate(dir)})}}
         PanelId.newSong,PanelId.rename->{var title by remember(dialog){mutableStateOf(if(dialog==PanelId.newSong)"" else s.name)}
             DialogPanel(tr(dialog.title),{dialog=PanelId.none}){OutlinedTextField(title,{title=it.take(80)},label={Text(tr(R.string.ui_nombre))},singleLine=true)

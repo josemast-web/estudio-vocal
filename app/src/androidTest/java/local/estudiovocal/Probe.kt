@@ -13,6 +13,7 @@ class Probe:Instrumentation(){
     private var suite=""
     override fun onCreate(arguments:Bundle?){super.onCreate(arguments);suite=arguments?.getString("suite").orEmpty();start()}
     override fun onStart(){
+        if(suite=="export"){checkExport();return}
         if(suite=="guide"){checkGuideProtection();return}
         if(suite=="space"){checkCleanup();return}
         if(suite=="storage"){checkSessionStorage();return}

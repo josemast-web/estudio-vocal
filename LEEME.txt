@@ -1,7 +1,7 @@
-ESTUDIO VOCAL 1.8 PARA ANDROID
+ESTUDIO VOCAL 1.9 PARA ANDROID
 
 Instalador
-  entregas/EstudioVocal-1.8-Android.apk
+  entregas/EstudioVocal-1.9-Android.apk
   Android 9 o posterior. Un solo APK con ARM64 y ARM de 32 bits, firmado localmente.
   Para el Infinix NOTE 30 Pro X678B con Android 14, copia este APK al teléfono por el medio
   que prefieras, ábrelo desde Archivos y pulsa Instalar. Si XOS pide autorización para
@@ -56,10 +56,16 @@ Editar y armonizar
   Toca una toma en la línea de tiempo y abre Editar. Puedes recortar, dividir, mover, borrar,
   aplicar fundidos, ajustar la ganancia, normalizar por pico o escuchar la pista sola.
   Las posiciones de inicio en el editor se expresan en milisegundos.
-  Para aplicar un efecto, selecciona la toma y abre Más > Efectos. La armonización puede crear una sola
-  voz o llenar, por turnos, las pistas libres en ese tramo. Los acordes del piano guían la elección.
-  La afinación y la limpieza se aplican después de grabar. Editar permite recuperar la toma original.
-  En Efectos puedes comparar la limpieza clásica con RNNoise 0.2 sobre la misma frase.
+  Selecciona la toma en la línea de tiempo y toca Efectos en la barra inferior.
+  Limpiar reduce el ruido de fondo. Elige Clásica o RNNoise 0.2, ajusta la intensidad
+  y toca Comparar métodos para escuchar la misma frase con ambos. Pulsa Reducir ruido.
+  Afinar muestra las siete notas de la escala. Ajusta la intensidad y confirma la afinación.
+  Puedes recuperar la toma sin procesar en Editar → Restaurar voz original.
+  Armonía crea voces en otras pistas. Elige Una voz, el intervalo y la altura. Para empezar,
+  prueba Tercera y Más aguda. También puedes elegir Todas para llenar las pistas libres
+  en ese tramo. Revisa la lista de destinos antes de crear las armonías. Con una voz principal
+  y cuatro pistas libres se pueden crear hasta cuatro apoyos. La toma original se conserva.
+  Los acordes de Piano guían las armonías. Si faltan, se usa la tonalidad de la sesión.
   En Mezclador, cada voz tiene paneo, tres cadenas vocales (Natural, Presente y Coro) y envío
   a reverb. El ajuste Voz original permite escuchar la señal seca. Cambiar el mezclador conserva
   los WAV grabados. El limitador maestro protege la suma de las pistas durante la mezcla.
@@ -84,8 +90,7 @@ Línea de tiempo y accesibilidad
   El título, el reloj y los ajustes musicales comparten la cabecera. Las flechas de página,
   el menú Zoom, el imán y los tiradores ocupan una fila. La regla queda justo debajo.
   Los nombres de carril ocupan 60 dp con letra normal y ganan espacio con letra grande.
-  Inicio, Deshacer, Rehacer y Exportar están debajo de Click. También puedes deshacer,
-  rehacer y exportar desde Sesiones.
+  Deshacer, Rehacer y Exportar se encuentran en la cabecera. Inicio está en la barra inferior.
   Desliza hacia los lados para navegar. Pellizca para cambiar el zoom. Las flechas y las
   opciones de zoom también se pueden usar con TalkBack. Navegar deja el cursor en su sitio.
   Mantén pulsada una toma hasta que se ilumine. El teléfono da un toque de vibración si
@@ -95,7 +100,7 @@ Línea de tiempo y accesibilidad
   En Fundido, arrastra la barra dorada para suavizar la entrada o la salida. Acerca el zoom
   si los extremos quedan juntos. Editar, Dividir y Eliminar están en la barra sobre el
   transporte. Si el cursor está fuera de la toma, Dividir indica dónde colocarlo.
-  Más contiene Solo y, al seleccionar una toma, Duplicar, Efectos, tiradores y pasadas.
+  Al seleccionar una toma, la barra inferior muestra Editar, Dividir, Duplicar, Efectos y Eliminar.
   Con TalkBack, enfoca una toma y abre sus acciones para moverla, recortarla o dividirla.
   El nombre del carril indica Silencio o Solo. Solo afecta a la escucha y a la guía de
   grabación. La mezcla exportada respeta los silencios y la opción de incluir la base.
@@ -128,14 +133,17 @@ Ayuda
   los cuatro temas y sus 29 pasos en cualquier momento, sin borrar sesiones.
 
 Piano
-  Selecciona la pista Piano y toca un punto de su línea para situar el cursor.
-  Elige notas o acordes, octava y duración. Tocar una tecla coloca el sonido en el pulso más cercano.
-  Arrastra una nota existente horizontalmente para cambiar su duración. También puedes
-  tocar cualquier parte visible y usar Acortar, Alargar o Quitar nota. El límite son
-  24 pasos o la siguiente nota. En 6/8 cada paso es una corchea y el tempo cuenta negras
-  con puntillo.
-  También puedes mantener pulsada la tecla y arrastrarla hasta la línea del piano.
-  El compás se numera a partir de 1 en la pantalla. En 6/8 la unidad de la paleta es la corchea.
+  Selecciona Piano y toca un punto del carril para situar el cursor. La app ofrece siete acordes
+  según la tonalidad de la sesión. La app usa cifrado americano en todos los paneles.
+  En C mayor los siete acordes son C, Dm, Em, F, G, Am y Bdim. La m indica un acorde
+  menor y dim uno disminuido. El signo # indica sostenido y la b indica bemol.
+  Elige la octava y la duración. Toca un acorde para colocarlo en el pulso más cercano
+  o mantenlo pulsado y arrástralo hasta la línea del piano.
+  Arrastra el acorde hacia los lados para cambiar su duración o toca el acorde y usa − y +.
+  La papelera quita el acorde seleccionado. Cada acorde puede durar hasta 24 pulsos
+  o hasta el siguiente acorde. En 6/8 cada pulso es una corchea y el tempo cuenta negras
+  con puntillo. Si el compás es Libre, elige primero un compás en Ajustes musicales.
+  Las notas sueltas de sesiones anteriores conservan su sonido y duración.
 
 Base de acompañamiento
   Toca Base y después Importar MP3 o WAV y elige un MP3 o WAV local. El proyecto guarda una copia a 48 kHz
@@ -143,12 +151,16 @@ Base de acompañamiento
   silenciarla o usarla como guía. También se incluye en el proyecto editable.
 
 Exportar y recuperar
+  Toca Exportar en la cabecera. Elige MP3 para compartir, WAV para conservar el audio sin
+  comprimir o Proyecto para seguir editando la sesión. Si eliges audio, revisa el nombre,
+  la duración y el tamaño estimado. Pulsa Guardar para elegir una carpeta. Si vuelves atrás
+  desde el selector de carpetas, puedes ajustar las opciones sin perder tu selección.
   Exportar guarda la mezcla o una pista en MP3 estéreo a 192 o 256 kb/s, MP3 mono a 128
   o 160 kb/s o WAV PCM a 48 kHz y 16 bits en mono o estéreo. El click sirve de guía.
   Normalizar para streaming busca −14 LUFS integrados respetando un techo de −1 dBTP.
   Si ambos objetivos entran en conflicto, la mezcla queda más baja para proteger los picos.
   Verificar el MP3 requiere decodificarlo localmente y puede alargar la exportación.
-  Proyecto editable guarda un ZIP con las tomas y los ajustes. Se abre desde Sesiones > Importar proyecto.
+  Proyecto guarda un ZIP con las tomas y los ajustes. Se abre desde Sesiones > Importar proyecto.
   Sesiones > Copias automáticas permite elegir una carpeta y guardar un ZIP diario por
   sesión con sus tomas, base, ajustes e historial. Android decide cuándo ejecutar la tarea.
   Copiar ahora solicita una copia inmediata. Cada ZIP nuevo sustituye al anterior de la

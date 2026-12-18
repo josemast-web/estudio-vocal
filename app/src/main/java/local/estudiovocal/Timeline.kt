@@ -230,13 +230,13 @@ internal fun Modifier.pinchTimeline(view:Viewport,s:Song,labelPixels:Float,enabl
             val end=s.frame(n.bar,n.beat+beats)
             if(end<=start||at>=start+span)continue
             val a=max(at,start);val b=min(end,start+span)
-            val name=noteNames[s.midi(n.degree,n.octave)%12]
+            val name=if(n.chord)s.chordName(n.degree) else s.noteName(n.degree)
             Box(Modifier.align(Alignment.CenterStart).offset(x=width*((a-start).toFloat()/span)).width(width*((b-a).toFloat()/span)).heightIn(min=30.dp).background(Gold.copy(alpha=.22f)).semantics{
-                contentDescription=name+", "+beats+tr(R.string.ui_pulsos)
-                onClick(tr(R.string.ui_seleccionar_nota)){if(vm.idle){vm.select(5);vm.cursor=at};vm.idle}
+                contentDescription=name+", "+beatCount(beats)
+                onClick(tr(if(n.chord)R.string.select_chord else R.string.ui_seleccionar_nota)){if(vm.idle){vm.select(5);vm.cursor=at};vm.idle}
                 customActions=listOf(CustomAccessibilityAction(tr(R.string.ui_alargar_un_pulso)){vm.resizeNote(n,n.beats+1);true},CustomAccessibilityAction(tr(R.string.ui_acortar_un_pulso)){vm.resizeNote(n,n.beats-1);true})
             }){
-                Text(name,color=Gold,fontSize=12.sp)
+                Text(name,color=Gold,fontSize=12.sp,maxLines=1,softWrap=false)
                 if(end<=start+span)Box(Modifier.align(Alignment.CenterEnd).width(4.dp).height(27.dp).background(Gold))
             }
         }
