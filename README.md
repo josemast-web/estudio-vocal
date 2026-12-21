@@ -2,7 +2,9 @@
 
 App Android para grabar y producir voces por pistas: grabación sobre guía (piano, base y click), calibración de latencia, edición de tomas, armonización y exportación. Funciona sin cuenta y sin conexión a Internet.
 
-En la versión 1.9, Piano ofrece los siete acordes de la tonalidad en cifrado americano y conserva las notas de sesiones anteriores. Efectos reúne las opciones Limpiar, Afinar y Armonía, con una vista de las pistas de destino antes de crear voces nuevas. Exportar permite revisar el nombre, la duración y el tamaño estimado del MP3 o WAV antes de guardar. Proyecto conserva la sesión editable en un ZIP.
+Una sesión comienza con cuatro voces y el Click. En **Añadir pista** puedes sumar Voz 5, Piano o Base. **Mejorar Voz** analiza y procesa todas las tomas de la pista en un paso reversible. En **Ajustes musicales** puedes marcar el tempo a toques, elegir el compás, configurar la cuenta previa y cambiar o desactivar la reducción del 20 % de las voces de apoyo.
+
+Piano ofrece los siete acordes de la tonalidad en cifrado americano y conserva las notas de sesiones anteriores. Efectos reúne las opciones Limpiar, Afinar y Armonía, con una vista de las pistas de destino antes de crear voces nuevas. Exportar permite revisar el nombre, la duración y el tamaño estimado del MP3 o WAV antes de guardar. Proyecto conserva la sesión editable en un ZIP.
 
 La interfaz está escrita en Kotlin (AndroidX) y el motor de audio en C++ con Oboe. La guía de uso completa está en [LEEME.txt](LEEME.txt) y las licencias de terceros en [COMPONENTES.txt](COMPONENTES.txt).
 
@@ -50,3 +52,9 @@ El APK firmado queda en `entregas/`. La carpeta `firma-local/` guarda tu clave y
 | `ebur128` | libebur128 v1.2.6 | MIT |
 | `stretch`, `signalsmith-linear` | Signalsmith Stretch / Linear | MIT |
 | `lame-3.100` | LAME 3.100 (incluido) | LGPL |
+
+
+## Verificación
+
+- `bash gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest` ejecuta las pruebas del modelo de sesión y compila los APK de prueba.
+- `bash app/src/test/cpp/run.sh` prueba el análisis y procesamiento con señales sintéticas y el click previo en 3/4, 4/4 y 6/8. Usa Linux, un compilador C/C++17, los submódulos y `JAVA_HOME` apuntando al JDK.

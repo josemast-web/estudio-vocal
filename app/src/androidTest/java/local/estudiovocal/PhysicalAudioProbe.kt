@@ -34,7 +34,7 @@ internal fun Instrumentation.checkPhysicalAudio(){
             vm.newSong("Verificación de micrófono")
             session=vm.dir
             check(session!=original)
-            vm.change(vm.song.copy(click=false))
+            vm.change(vm.song.copy(click=false,meter=0))
             vm.start(true)
         }
         until(12_000){vm.recording}

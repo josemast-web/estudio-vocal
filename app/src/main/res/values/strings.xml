@@ -17,15 +17,15 @@
     <string name="ui_primeros_pasos" formatted="false">"Primeros pasos"</string>
     <string name="ui_grabar_escuchar_y_exportar_tu_primera_sesion" formatted="false">"Grabar, escuchar y exportar tu primera sesión."</string>
     <string name="ui_tu_estudio_en_el_telefono" formatted="false">"Tu estudio en el teléfono"</string>
-    <string name="ui_cada_sesion_tiene_ocho_carriles_voz_1_a_voz" formatted="false">"Cada sesión tiene ocho carriles: Voz 1 a Voz 5 para grabar, Piano para acordes de guía, Base para una pista instrumental y Click como metrónomo. Los cambios se guardan solos en el teléfono y no necesitas internet."</string>
+    <string name="ui_cada_sesion_tiene_ocho_carriles_voz_1_a_voz" formatted="false">"Empiezas con cuatro voces y el Click. En «Añadir pista» puedes sumar Voz 5, Piano o una Base instrumental. Los cambios se guardan solos en el teléfono y no necesitas internet."</string>
     <string name="ui_elige_tempo_y_tonalidad" formatted="false">"Elige tempo y tonalidad"</string>
     <string name="ui_toca_el_compas_y_tempo_por_ejemplo_4_4" formatted="false">"Toca el compás y tempo (por ejemplo «4/4 · 96 BPM») o la tonalidad («C» o «Am») en la parte superior para abrir los Ajustes musicales. Allí eliges compás, tempo, tonalidad y si suena el click. Afinar y crear armonías usan esta tonalidad."</string>
     <string name="ui_importa_tu_base_opcional" formatted="false">"Importa tu base (opcional)"</string>
-    <string name="ui_si_cantas_sobre_un_instrumental_toca_el_carril_base" formatted="false">"Si cantas sobre un instrumental, toca el carril Base y luego «Importar MP3 o WAV». Después puedes cambiarla, quitarla o decidir si se incluye en la mezcla."</string>
+    <string name="ui_si_cantas_sobre_un_instrumental_toca_el_carril_base" formatted="false">"Si cantas sobre un instrumental, elige «Añadir pista» y después «Base». Después puedes cambiarla, quitarla o decidir si se incluye en la mezcla."</string>
     <string name="ui_usa_audifonos_y_calibra" formatted="false">"Usa audífonos y calibra"</string>
     <string name="ui_con_el_altavoz_el_microfono_capta_el_click_y" formatted="false">"Con el altavoz, el micrófono capta el click y las otras voces. Los audífonos con cable dan la mejor sincronía; los Bluetooth agregan retraso. La primera vez que uses unos audífonos, toca «Calibrar audio» debajo de los carriles."</string>
     <string name="ui_prepara_la_entrada" formatted="false">"Prepara la entrada"</string>
-    <string name="ui_en_una_pista_de_voz_abre_preparar_grabacion_comprueba" formatted="false">"Selecciona una voz y pulsa el micrófono junto a Grabar. Ajusta el volumen de la guía y la reducción de eco del altavoz. Puedes probar el nivel de entrada, activar la cuenta previa o escuchar hasta seis segundos antes de la toma."</string>
+    <string name="ui_en_una_pista_de_voz_abre_preparar_grabacion_comprueba" formatted="false">"Selecciona una voz y pulsa el micrófono junto a Grabar. Ajusta el volumen de la guía y la reducción de eco del altavoz. Puedes probar el nivel de entrada, cambiar la cuenta previa o escuchar hasta seis segundos antes de la toma."</string>
     <string name="ui_graba_una_toma" formatted="false">"Graba una toma"</string>
     <string name="ui_toca_un_carril_de_voz_en_el_punto_donde" formatted="false">"Toca un carril de voz en el punto donde quieras empezar: la línea roja es el cursor. Pulsa «● Grabar»; la primera vez Android pedirá permiso para el micrófono. La barra roja inferior muestra el nivel. Pulsa «Finalizar toma» o usa la notificación para detener."</string>
     <string name="ui_escucha_y_corrige" formatted="false">"Escucha y corrige"</string>
@@ -43,7 +43,7 @@
     <string name="ui_edita_en_el_carril" formatted="false">"Edita en el carril"</string>
     <string name="ui_manten_pulsada_una_toma_y_arrastrala_a_otro_punto" formatted="false">"Mantén pulsada la toma para moverla. El imán ajusta su inicio. Para editar un borde, elige «Recorte» o «Fundido» junto al imán y arrastra la barra de color. TalkBack ofrece acciones en cada toma."</string>
     <string name="ui_ajusta_volumen_y_ganancia" formatted="false">"Ajusta volumen y ganancia"</string>
-    <string name="ui_el_control_deslizante_bajo_los_carriles_cambia_el_volumen" formatted="false">"«Volumen» en la barra fija cambia el nivel de toda la pista. En «Editar» puedes ajustar la ganancia de una sola toma, normalizarla a −1 dBFS y aplicar fundidos cortos."</string>
+    <string name="ui_el_control_deslizante_bajo_los_carriles_cambia_el_volumen" formatted="false">"«Mejorar» limpia y nivela todas las tomas de una voz. En «Ajustes musicales» puedes cambiar o desactivar la reducción del 20 % de las voces 2 a 5 respecto a Voz 1. En «Editar» puedes ajustar la ganancia de una sola toma, normalizarla a −1 dBFS y aplicar fundidos cortos."</string>
     <string name="ui_escucha_sola_o_elimina" formatted="false">"Escucha sola o elimina"</string>
     <string name="ui_efectos_mezcla_y_piano" formatted="false">"Efectos, mezcla y piano"</string>
     <string name="ui_limpiar_y_afinar_crear_armonias_mezclar_y_escribir_acordes" formatted="false">"Limpiar y afinar, crear armonías, mezclar y escribir acordes."</string>
@@ -68,7 +68,7 @@
     <string name="ui_calibra_el_retraso" formatted="false">"Calibra el retraso"</string>
     <string name="ui_en_calibrar_audio_medir_con_el_microfono_emite_senales" formatted="false">"En «Calibrar audio», «Medir con el micrófono» emite señales breves: acerca el micrófono al altavoz o a un auricular. Con Bluetooth, usa «Calibrar por toques» y toca ocho veces siguiendo el pulso."</string>
     <string name="ui_ajuste_fino_manual" formatted="false">"Ajuste fino manual"</string>
-    <string name="ui_si_las_tomas_aun_quedan_corridas_respecto_al_click" formatted="false">"Si las tomas aún quedan corridas respecto al click, abre los Ajustes musicales y cambia «Ajuste de futuras tomas (ms)»: un valor negativo las adelanta. Pulsa «Aplicar tempo y ajuste»; solo afecta las tomas que grabes después."</string>
+    <string name="ui_si_las_tomas_aun_quedan_corridas_respecto_al_click" formatted="false">"Si las tomas aún quedan corridas respecto al click, abre los Ajustes musicales y cambia «Ajuste de futuras tomas (ms)»: un valor negativo las adelanta. Pulsa «Guardar ajustes»; solo afecta las tomas que grabes después."</string>
     <string name="ui_organiza_tus_sesiones" formatted="false">"Organiza tus sesiones"</string>
     <string name="ui_en_sesiones_abres_creas_o_cambias_el_nombre_de" formatted="false">"En «Sesiones» abres, creas o cambias el nombre de una sesión. Cada sesión guarda su propio tempo, tonalidad, base y tomas. En «Liberar espacio» puedes ver cuánto ocupan los archivos sin uso y borrarlos de esta sesión."</string>
     <string name="ui_guide_progress">"Paso %1$d de %2$d"</string>
@@ -396,7 +396,7 @@
     <string name="backup_folder_error">No se pudo usar esa carpeta. Elige una carpeta con acceso de escritura.</string>
     <string name="loop_edit">Editar bucle A–B</string>
     <string name="clip_deleted">Toma eliminada</string>
-    <string name="empty_session_hint">Sesión vacía. Pulsa el botón rojo de grabar para tu primera toma, o elige Base para importar un acompañamiento.</string>
+    <string name="empty_session_hint">Sesión vacía. Pulsa el botón rojo de grabar para tu primera toma, o usa «Añadir pista» para importar una base.</string>
     <string name="theme_title">Apariencia</string>
     <string name="theme_system">Sistema</string>
     <string name="theme_light">Claro</string>
@@ -469,4 +469,21 @@
     <string name="fx_create_many">Crear %1$d armonías</string>
     <string name="fx_subtle">Suave</string>
     <string name="fx_strong">Intensa</string>
+    <string name="add_track">＋ Añadir pista</string>
+    <string name="auto_voice">Mejorar %1$s</string>
+    <string name="auto_voice_label">Voz mejorada</string>
+    <string name="auto_voice_busy">Analizando y mejorando %1$s…</string>
+    <string name="auto_voice_done">%1$s mejorada. Puedes deshacer el cambio.</string>
+    <string name="auto_voice_hint">Analiza todas las tomas de esta pista, reduce chasquidos y ruido de fondo, ecualiza y nivela el volumen.</string>
+    <string name="tempo_less">Bajar un BPM</string>
+    <string name="tempo_more">Subir un BPM</string>
+    <string name="tempo_range">Escribe entre 30 y 300 BPM.</string>
+    <string name="tempo_tap">Toca aquí al ritmo</string>
+    <string name="settings_save">Guardar ajustes</string>
+    <string name="key_title">Tonalidad</string>
+    <string name="count_hint">Oirás %1$d pulsos antes de grabar. Con la guía en silencio verás el conteo en pantalla.</string>
+    <string name="count_pulse">Entrada · %1$d de %2$d</string>
+    <string name="link_voices">Vincular voces 2 a 5 a Voz 1</string>
+    <string name="link_percent">%1$d %% menos que Voz 1</string>
+    <string name="link_hint">Al desactivar el vínculo, cada pista recupera su volumen manual.</string>
 </resources>

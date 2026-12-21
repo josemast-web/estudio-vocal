@@ -28,15 +28,34 @@ fun timeLabel(frames: Long): String {
     return "%d:%02d.%02d".format(java.util.Locale.ROOT, ms/60000, ms/1000%60, ms/10%100)
 }
 data class Clip(val id:String=uuid(), val file:String, val track:Int, val at:Long, val offset:Long, val length:Long,
-                val gain:Int=1000, val fadeIn:Long=0, val fadeOut:Long=0, val label:String=tr(R.string.ui_toma), val dryFile:String="", val dryOffset:Long=0,val passes:Passes?=null) {
-    fun json()=JSONArray(listOf(id,file,track,at,offset,length,gain,fadeIn,fadeOut,label,dryFile,dryOffset,passes?.json()))
+                val gain:Int=1000, val fadeIn:Long=0, val fadeOut:Long=0, val label:String=tr(R.string.ui_toma), val dryFile:String="", val dryOffset:Long=0,val passes:Passes?=null,val dryGain:Int?=null) {
+    fun json()=JSONArray(listOf(id,file,track,at,offset,length,gain,fadeIn,fadeOut,label,dryFile,dryOffset,passes?.json(),dryGain))
 }
 data class Piano(val bar:Int,val beat:Int,val degree:Int,val chord:Boolean,val octave:Int,val beats:Int){
     fun json()=JSONArray(listOf(bar,beat,degree,chord,octave,beats))
 }
 data class Song(val name:String=tr(R.string.ui_sesion_vocal),val bpm:Int=96,val meter:Int=4,val click:Boolean=true,val root:Int=0,
     val minor:Boolean=false,val clips:List<Clip> = emptyList(),val notes:List<Piano> = emptyList(),
-    val volumes:List<Int> = List(6){1000},val muted:List<Boolean> = List(6){false},val latency:Int=0,val base:BaseTrack?=null,val mix:MixSettings=MixSettings(),val loop:LoopRegion=LoopRegion()){
+    val volumes:List<Int> = List(6){1000},val muted:List<Boolean> = List(6){false},val latency:Int=0,val base:BaseTrack?=null,val mix:MixSettings=MixSettings(),val loop:LoopRegion=LoopRegion(),
+    val fifthVoice:Boolean=false,val pianoLane:Boolean=false){
+    val lanes get()=buildList {
+        addAll(0..3)
+        if(fifthVoice || mix.solo==4 || clips.any{it.track==4})add(4)
+        if(pianoLane || mix.solo==5 || notes.isNotEmpty())add(5)
+        if(base!=null)add(7)
+        add(6)
+    }
+    fun linked(t:Int)=mix.linkedVoices && t in 1..4
+    fun volume(t:Int)=when {
+        linked(t)->(volumes[0]*(100-mix.voiceReduction)+50)/100
+        t==7->mix.baseVolume
+        else->volumes.getOrElse(t){1000}
+    }
+    fun countFrames(enabled:Boolean)=if(enabled && meter!=0)frame(1) else 0L
+    fun countPulse(remaining:Long):Int {
+        if(meter==0 || remaining !in 1L..frame(1))return 0
+        return (1..beats).last{frame(0,it-1)<=frame(1)-remaining}
+    }
     val scale get()=if(minor) listOf(0,2,3,5,7,8,10) else listOf(0,2,4,5,7,9,11)
     val beats get()=if(meter==3)3 else if(meter==6)6 else 4
     val beatFrames get()=RATE*60.0/bpm/(if(meter==6)3 else 1)
@@ -54,7 +73,7 @@ data class Song(val name:String=tr(R.string.ui_sesion_vocal),val bpm:Int=96,val 
         base?.let{add(it.file)}
         for(c in clips){add(c.file);if(c.dryFile.isNotEmpty())add(c.dryFile);c.passes?.let{add(it.file)}}
     }
-    fun json()=JSONObject().put("version",3).put("loop",loop.json()).put("mix",mix.json()).put("base",base?.json()).put("name",name).put("bpm",bpm).put("meter",meter).put("click",click)
+    fun json()=JSONObject().put("version",3).put("fifthVoice",fifthVoice).put("pianoLane",pianoLane).put("loop",loop.json()).put("mix",mix.json()).put("base",base?.json()).put("name",name).put("bpm",bpm).put("meter",meter).put("click",click)
         .put("root",root).put("minor",minor).put("latency",latency).put("clips",JSONArray(clips.map{it.json()}))
         .put("notes",JSONArray(notes.map{it.json()})).put("volumes",JSONArray(volumes)).put("muted",JSONArray(muted))
     fun chordData():LongArray=if(meter==0)longArrayOf() else notes.filter{it.chord}.sortedWith(compareBy<Piano>{it.bar}.thenBy{it.beat}).flatMap{
@@ -66,7 +85,7 @@ data class Song(val name:String=tr(R.string.ui_sesion_vocal),val bpm:Int=96,val 
             require(o.getInt("version") in 1..3)
             val c=o.getJSONArray("clips");val n=o.getJSONArray("notes");require(c.length()<=4096&&n.length()<=8192)
             val clips=(0 until c.length()).map{index->val a=c.getJSONArray(index)
-                Clip(a.getString(0),a.getString(1),a.getInt(2),a.getLong(3),a.getLong(4),a.getLong(5),a.getInt(6),a.getLong(7),a.getLong(8),a.getString(9),a.optString(10,""),a.optLong(11,0),Passes.read(a.optJSONArray(12))).also{
+                Clip(a.getString(0),a.getString(1),a.getInt(2),a.getLong(3),a.getLong(4),a.getLong(5),a.getInt(6),a.getLong(7),a.getLong(8),a.getString(9),a.optString(10,""),a.optLong(11,0),Passes.read(a.optJSONArray(12)),if(a.isNull(13))null else a.getInt(13).coerceIn(0,32000)).also{
                     require((it.dryFile.isEmpty()||it.dryFile.matches(Regex("[0-9a-f-]{36}\\.wav")))&&it.dryOffset in 0..1_500_000_000L)
                     require(it.file.matches(Regex("[0-9a-f-]{36}\\.wav"))&&it.track in 0..4&&it.at in 0..1_500_000_000L&&it.offset in 0..1_500_000_000L&&it.length in 1..1_500_000_000L&&it.at+it.length<=2_000_000_000L&&it.gain in 0..32000&&it.fadeIn>=0&&it.fadeOut>=0)
                 }}
@@ -74,7 +93,8 @@ data class Song(val name:String=tr(R.string.ui_sesion_vocal),val bpm:Int=96,val 
                 require(it.bar in 0..999&&it.beat in 0..5&&it.degree in 0..6&&it.octave in 2..6&&it.beats in 1..24)
             }}
             return Song(o.getString("name").take(100),o.getInt("bpm"),o.getInt("meter"),o.getBoolean("click"),o.getInt("root"),o.getBoolean("minor"),clips,notes,
-                List(6){o.getJSONArray("volumes").getInt(it).coerceIn(0,2000)},List(6){o.getJSONArray("muted").getBoolean(it)},o.optInt("latency").coerceIn(-500,500),o.optJSONObject("base")?.let(BaseTrack::read),MixSettings.read(o.optJSONObject("mix")),LoopRegion.read(o.optJSONArray("loop"))).also{
+                List(6){o.getJSONArray("volumes").getInt(it).coerceIn(0,2000)},List(6){o.getJSONArray("muted").getBoolean(it)},o.optInt("latency").coerceIn(-500,500),o.optJSONObject("base")?.let(BaseTrack::read),MixSettings.read(o.optJSONObject("mix")),LoopRegion.read(o.optJSONArray("loop")),
+                o.optBoolean("fifthVoice"),o.optBoolean("pianoLane")).also{
                     require(it.bpm in 30..300&&it.meter in listOf(0,3,4,6)&&it.root in 0..11)
             }
         }
@@ -92,6 +112,7 @@ object Native{
     external fun resample(from:String,to:String,hz:Int):Long
     external fun segmentLufs(at:Long,count:Long):Double
     external fun filePeak(path:String):Double
+    external fun autoVoice(source:String,out:String,offset:Long,length:Long):Int
     external fun effect(source:String,out:String,offset:Long,length:Long,mode:Int,key:Int,minor:Boolean,steps:Int,strength:Float,at:Long,chords:LongArray)
 }
 private const val archiveEntryLimit=16_384
@@ -227,7 +248,7 @@ class Library(val context:Context){
         val clips=s.clips.filter{!s.muted[it.track]&&(only==-1||only==it.track)}
         val events=if(s.meter==0||s.muted[5]||only !in listOf(-1,5)) emptyList() else s.notes
         val paths=clips.map{File(dir,it.file).path}.toMutableList()
-        val config=clips.flatMap{listOf(it.at,it.offset,it.length,it.fadeIn,it.fadeOut,it.gain.toLong(),s.volumes[it.track].toLong(),it.track.toLong())}.toMutableList()
+        val config=clips.flatMap{listOf(it.at,it.offset,it.length,it.fadeIn,it.fadeOut,it.gain.toLong(),s.volume(it.track).toLong(),it.track.toLong())}.toMutableList()
         s.base?.takeIf{!s.mix.baseMute&&(only==7||(only==-1&&(!export||s.mix.baseExport)))}?.let{
             paths.add(File(dir,it.file).path);config.addAll(listOf(0L,0L,it.frames,0L,0L,1000L,s.mix.baseVolume.toLong(),7L))}
         Native.prepare(paths.toTypedArray(),config.toLongArray(),

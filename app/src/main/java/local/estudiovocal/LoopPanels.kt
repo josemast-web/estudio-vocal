@@ -72,13 +72,16 @@ import kotlin.math.*
         Action(tr(R.string.pass_use),{vm.edit(p.choose(c,pick!!));close()},pick!=null&&pick!=p.picked)
     }
 }
-@Composable internal fun VolumePanel(vm:Studio,close:()->Unit){
+@Composable internal fun VolumePanel(vm:Studio,settings:()->Unit,close:()->Unit){
     val s=vm.song;val t=vm.track
-    val value=if(t==7)s.mix.baseVolume else s.volumes.getOrElse(t){1000}
+    val value=s.volume(t)
     var gain by remember(value,t){mutableFloatStateOf(value.toFloat())}
     DialogPanel(tr(R.string.track_volume),close){
         Text(trackName(t)+" · "+(gain/10).roundToInt()+" %")
-        Slider(gain,{gain=it},Modifier.semantics{contentDescription=tr(R.string.ui_volumen)+trackName(t);stateDescription=(gain/10).roundToInt().toString()+" %"},valueRange=0f..2000f,
+        if(s.linked(t)){
+            Text(tr(R.string.link_percent,s.mix.voiceReduction))
+            Action(tr(R.string.ui_ajustes_musicales),settings)
+        }else Slider(gain,{gain=it},Modifier.semantics{contentDescription=tr(R.string.ui_volumen)+trackName(t);stateDescription=(gain/10).roundToInt().toString()+" %"},valueRange=0f..2000f,
             onValueChangeFinished={if(t==7)vm.change(s.copy(mix=s.mix.copy(baseVolume=gain.roundToInt())))else if(t in s.volumes.indices)vm.change(s.copy(volumes=s.volumes.setting(t,gain.roundToInt())))})
     }
 }

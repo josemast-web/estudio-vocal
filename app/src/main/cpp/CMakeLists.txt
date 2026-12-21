@@ -22,6 +22,6 @@ target_include_directories(clean2 PRIVATE rnnoise2/include rnnoise2/src noise-po
 set_target_properties(clean2 PROPERTIES C_VISIBILITY_PRESET hidden)
 target_link_options(clean2 PRIVATE "-Wl,-Bsymbolic")
 target_link_libraries(clean2 PRIVATE m)
-add_library(vocal SHARED engine.cpp effects.cpp resample.cpp)
+add_library(vocal SHARED engine.cpp effects.cpp auto_voice.cpp resample.cpp)
 target_include_directories(vocal PRIVATE lame-3.100/include rnnoise/include .)
 target_link_libraries(vocal oboe mp3lame noise clean2 loudness log android m)

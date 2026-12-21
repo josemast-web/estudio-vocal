@@ -162,7 +162,8 @@ private enum class PanelId(val title:Int){
     val current=(vm.cursor+vm.elapsed).coerceAtLeast(0)
     LaunchedEffect(vm.playing,current/span){if(vm.playing&&(current<view.start||current>=view.start+span))view.seek(current/span*span)}
     var grid by rememberSaveable{mutableIntStateOf(1)}
-    val bounds=remember{mutableStateMapOf<Int,Rect>()}
+    val lanes=remember(s){s.lanes}
+    val bounds=remember(lanes){mutableStateMapOf<Int,Rect>()}
     var preview by remember{mutableStateOf<ClipPreview?>(null)}
     LaunchedEffect(vm.dir,s,vm.playing){preview=null}
     val snacks=remember{SnackbarHostState()}
@@ -188,7 +189,7 @@ private enum class PanelId(val title:Int){
             }
             val musical=meterName(s.meter)+" · "+s.bpm+tr(R.string.ui_bpm)
             val keyName=s.keySymbol
-            Column(Modifier.clickable(enabled=vm.idle,onClickLabel=tr(R.string.ui_ajustes_musicales)){dialog=PanelId.settings}
+            Column(Modifier.background(Panel,RoundedCornerShape(10.dp)).clickable(enabled=vm.idle,onClickLabel=tr(R.string.ui_ajustes_musicales)){dialog=PanelId.settings}
                 .heightIn(min=48.dp).padding(horizontal=5.dp),verticalArrangement=Arrangement.Center){
                 Text(musical,color=Aqua,fontSize=13.sp);Text(keyName,color=Muted,fontSize=13.sp)
             }
@@ -241,7 +242,7 @@ private enum class PanelId(val title:Int){
             }
             TimeRuler(s,view,labelWidth){if(vm.idle)vm.cursor=it}
             Column(Modifier.pinchTimeline(view,s,with(density){labelWidth.toPx()},vm.idle)){
-            for(t in listOf(0,1,2,3,4,5,7,6)){
+            for(t in lanes)key(t){
                 val selected=vm.track==t
                 val mute=when(t){6->!s.click||s.meter==0;7->s.mix.baseMute;else->s.muted[t]}
                 val solo=s.mix.solo==t
@@ -261,6 +262,27 @@ private enum class PanelId(val title:Int){
                     TimelineLane(vm,t,view,grid,current,modifier,bounds,fades,preview,{preview=it}){dialog=PanelId.edit}
                 };HorizontalDivider(color=Grid,thickness=.5.dp)
             }}
+            Row(Modifier.fillMaxWidth().padding(horizontal=12.dp),verticalAlignment=Alignment.CenterVertically){
+                val available=listOf(4,5,7).filterNot{it in lanes}
+                if(available.isNotEmpty())Box{
+                    var add by remember{mutableStateOf(false)}
+                    OutlinedButton({add=true},enabled=vm.idle){Text(tr(R.string.add_track))}
+                    DropdownMenu(add,{add=false}){
+                        available.forEach{t->
+                            DropdownMenuItem(text={Text(trackName(t))},onClick={
+                                add=false
+                                if(t==7)importBase()
+                                else{
+                                    vm.change(if(t==4)s.copy(fifthVoice=true) else s.copy(pianoLane=true))
+                                    if(t in vm.song.lanes)vm.select(t)
+                                }
+                            })
+                        }
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                Action(tr(R.string.ui_ajustes_musicales),{dialog=PanelId.settings},vm.idle)
+            }
             if(pianoSelected && !pinChords)chords()
             Column(Modifier.fillMaxWidth().padding(horizontal=12.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(3.dp)){
                 if(s.clips.isEmpty()&&s.notes.isEmpty()&&s.base==null&&vm.idle&&vm.track<5)
@@ -269,7 +291,7 @@ private enum class PanelId(val title:Int){
                 if(vm.track==7&&vm.idle){
                     Text(s.base?.label?:tr(R.string.ui_acompanamiento),color=Ink)
                     Row{Action(if(s.base==null)tr(R.string.ui_importar_mp3_o_wav) else tr(R.string.ui_cambiar_base),importBase)
-                        if(s.base!=null)Action(tr(R.string.ui_quitar),{vm.change(s.copy(base=null))})}
+                        if(s.base!=null)Action(tr(R.string.ui_quitar),{vm.change(s.copy(base=null,mix=if(s.mix.solo==7)s.mix.copy(solo=-1) else s.mix))})}
                     if(s.base!=null)Row(verticalAlignment=Alignment.CenterVertically){Checkbox(s.mix.baseExport,{vm.change(s.copy(mix=s.mix.copy(baseExport=it)))});Text(tr(R.string.ui_incluir_base_en_la_mezcla),color=Muted)}
                 }
                 if(vm.track!=6){
@@ -284,6 +306,14 @@ private enum class PanelId(val title:Int){
                         IconAction(StudioIcons.Mixer,tr(R.string.ui_mezclador),{dialog=PanelId.mixer},vm.idle)
                     }
                 }
+                if(vm.track in 0..4 && s.hasPart(vm.track) && vm.idle){
+                    Button(vm::improveVoice,Modifier.fillMaxWidth()){
+                        Icon(StudioIcons.Effects,null,Modifier.size(20.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(tr(R.string.auto_voice,trackName(vm.track)))
+                    }
+                    Text(tr(R.string.auto_voice_hint),color=Muted,style=MaterialTheme.typography.bodySmall)
+                }
                 if(vm.attenuation>0)Text(tr(R.string.ui_limitador_maestro_reduccion_maxima)+("%.1f dB".format(vm.attenuation/10.0)),color=Gold,fontSize=13.sp)
                 if(vm.busy.isNotEmpty()){LinearProgressIndicator(Modifier.fillMaxWidth());Text(vm.busy,color=Muted)}
             }
@@ -294,7 +324,16 @@ private enum class PanelId(val title:Int){
             InputMeter(vm)
         }
         if(vm.guideReport.isNotBlank())GuideReport(vm)
-        if(vm.leadRemaining>0)Text(tr(R.string.ui_entrada_en)+timeLabel(vm.leadRemaining),color=Gold,modifier=Modifier.padding(horizontal=12.dp))
+        if(vm.leadRemaining>0){
+            val pulse=if(vm.countIn)s.countPulse(vm.leadRemaining) else 0
+            if(pulse==0)Text(tr(R.string.ui_entrada_en)+timeLabel(vm.leadRemaining),color=Gold,modifier=Modifier.padding(horizontal=12.dp))
+            else Row(Modifier.fillMaxWidth().background(Panel).padding(horizontal=12.dp,vertical=6.dp),
+                horizontalArrangement=Arrangement.spacedBy(6.dp),verticalAlignment=Alignment.CenterVertically){
+                Text(tr(R.string.count_pulse,pulse,s.beats),color=Gold,fontWeight=FontWeight.Bold)
+                for(i in 1..s.beats)Box(Modifier.weight(1f).height(10.dp)
+                    .background(if(i==pulse)Gold else Grid,RoundedCornerShape(5.dp)))
+            }
+        }
         if(vm.track>=6)Text(tr(R.string.ui_para_grabar_selecciona_una_pista_de_voz),color=Muted,modifier=Modifier.padding(horizontal=12.dp),fontSize=13.sp)
         if(vm.idle){
             vm.clip?.let{c->
@@ -357,7 +396,7 @@ private enum class PanelId(val title:Int){
         PanelId.cleanup->CleanupPanel(vm){dialog=PanelId.none}
         PanelId.deleteSession->DeleteSessionPanel(vm){dialog=PanelId.none}
         PanelId.backups->BackupPanel(vm,backups,chooseBackupFolder){dialog=PanelId.none}
-        PanelId.volume->VolumePanel(vm){dialog=PanelId.none}
+        PanelId.volume->VolumePanel(vm,{dialog=PanelId.settings}){dialog=PanelId.none}
         PanelId.none,PanelId.importProject->Unit
     }
 }

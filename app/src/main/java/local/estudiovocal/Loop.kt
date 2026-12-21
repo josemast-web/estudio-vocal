@@ -30,7 +30,7 @@ data class Passes(val file:String,val period:Long,val total:Long,val delay:Long,
         require(i in first..last)
         val anchor=c.at-inset(picked)-(if(c.dryFile.isEmpty())c.offset else c.dryOffset)+offset(picked)
         return c.copy(file=file,at=(anchor+inset(i)).coerceIn(0,lastFrame),offset=offset(i),length=length(i),
-            fadeIn=0,fadeOut=0,dryFile="",dryOffset=0,passes=copy(picked=i))
+            fadeIn=0,fadeOut=0,dryFile="",dryOffset=0,gain=c.dryGain?:c.gain,dryGain=null,passes=copy(picked=i))
     }
     companion object {
         fun read(j:JSONArray?):Passes?=j?.let{

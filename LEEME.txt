@@ -36,6 +36,8 @@ Evitar voces repetidas en la versión 1.8
   No elimina el sonido que el micrófono ya ha recogido.
 
 Grabar una sesión
+  Al empezar verás cuatro voces y el Click. Pulsa Añadir pista para incorporar
+  Voz 5, Piano o una Base. Las pistas con contenido aparecen al abrir la sesión.
   Toca una pista de voz y pulsa Grabar. Autoriza el micrófono cuando Android lo solicite.
   Los auriculares con cable reducen el riesgo de que la guía entre por el micrófono.
   En Calibrar audio puedes acercar el micrófono a un auricular o al altavoz y medir el desfase.
@@ -50,7 +52,24 @@ Grabar una sesión
   del mismo carril, ambas tomas sonarán al reproducir ese tramo.
   Inicio vuelve al comienzo. Tocar la etiqueta de la pista cambia el destino sin mover el cursor.
   En Ajustes musicales se eligen el compás, el tempo, el click, la tonalidad y el ajuste de captura.
+  Toca el tempo para escribir de 30 a 300 BPM. También puedes usar + y −, el deslizador
+  o marcar varios pulsos en Toca aquí al ritmo. Confirma con Guardar ajustes.
   El modo Libre usa segundos. En 6/8 el tempo cuenta negras con puntillo y el click subdivide en tres.
+
+Mejorar una voz
+  Selecciona la pista y pulsa Mejorar Voz 1 (o el número de la voz elegida).
+  Se analizan todas las tomas de esa pista. La app corrige chasquidos muy cortos,
+  reduce el ruido con RNNoise y atenúa el fondo entre frases. Ajusta graves y brillo
+  y calcula la ganancia de cada toma buscando −18 dBFS RMS en los tramos activos,
+  con picos de hasta −1 dBFS y un máximo de 12 dB de aumento. El volumen de la pista
+  vuelve al 100 % si es independiente. Una voz vinculada mantiene su nivel relativo.
+  Deshacer recupera la pista anterior. Editar > Restaurar voz original recupera una toma.
+
+  Las voces 2 a 5 siguen el volumen de Voz 1 con un 20 % menos. Si Voz 1 está al 75 %,
+  las otras quedan al 60 %. En Ajustes musicales puedes cambiar la reducción de 0 a 100 %
+  o desactivar el vínculo para recuperar los niveles manuales. El ajuste se guarda en cada
+  sesión y se usa en la guía, la reproducción y la exportación. La intensidad que se oye
+  también depende de lo fuerte que se haya cantado y de la ganancia de cada toma.
 
 Editar y armonizar
   Toca una toma en la línea de tiempo y abre Editar. Puedes recortar, dividir, mover, borrar,
@@ -119,8 +138,10 @@ Bucle para ensayar y grabar
   o la pista que elijas. Las marcas, la selección de pasada y los audios viajan en el ZIP.
 
 Preparación y nivel
-  Selecciona una voz y toca Preparar grabación. Puedes activar una cuenta de un compás y
-  preescuchar hasta seis segundos del proyecto antes del cursor. Se superponen durante
+  Al pulsar Grabar hay un compás de cuenta previa por defecto. Los pulsos aparecen en
+  pantalla incluso con la guía en silencio. Ese compás queda fuera del WAV.
+  En Preparar grabación puedes desactivar la cuenta o preescuchar hasta seis segundos
+  del proyecto antes del cursor. La preescucha y la cuenta se superponen durante
   el último compás y la toma comienza en el cursor. En modo Libre solo hay preescucha.
   Probar nivel abre el micrófono sin guardar archivos. El medidor indica dBFS y conserva
   el aviso de saturación hasta la siguiente prueba o toma. Los avisos de inicio y guardado
@@ -133,7 +154,7 @@ Ayuda
   los cuatro temas y sus 29 pasos en cualquier momento, sin borrar sesiones.
 
 Piano
-  Selecciona Piano y toca un punto del carril para situar el cursor. La app ofrece siete acordes
+  En Añadir pista elige Piano y toca un punto del carril para situar el cursor. La app ofrece siete acordes
   según la tonalidad de la sesión. La app usa cifrado americano en todos los paneles.
   En C mayor los siete acordes son C, Dm, Em, F, G, Am y Bdim. La m indica un acorde
   menor y dim uno disminuido. El signo # indica sostenido y la b indica bemol.
@@ -146,7 +167,7 @@ Piano
   Las notas sueltas de sesiones anteriores conservan su sonido y duración.
 
 Base de acompañamiento
-  Toca Base y después Importar MP3 o WAV y elige un MP3 o WAV local. El proyecto guarda una copia a 48 kHz
+  Toca Añadir pista, selecciona Base y elige un MP3 o WAV local. El proyecto guarda una copia a 48 kHz
   que conserva los canales izquierdo y derecho. Puedes regular el volumen y el balance,
   silenciarla o usarla como guía. También se incluye en el proyecto editable.
 

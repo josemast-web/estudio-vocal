@@ -16,7 +16,7 @@ internal fun Song.hasPart(t:Int)=when(t){
 private fun Song.audible(t:Int)=when(t){
     5->meter!=0 && notes.isNotEmpty() && !muted[5] && volumes[5]>0
     7->base!=null && !mix.baseMute && mix.baseVolume>0
-    else->!muted[t] && volumes[t]>0 && clips.any{it.track==t && it.gain>0}
+    else->!muted[t] && volume(t)>0 && clips.any{it.track==t && it.gain>0}
 }
 
 internal data class ExportSpec(val format:ExportFormat,val stem:Int=-1,val options:ExportOptions=ExportOptions()){

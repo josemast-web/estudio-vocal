@@ -74,6 +74,19 @@ class Probe:Instrumentation(){
             val impulse=File(dir,"transitorio.wav");input.copyTo(impulse,true)
             java.io.RandomAccessFile(impulse,"rw").use{it.seek(44+4321*2L);it.writeShort(java.lang.Short.reverseBytes(32760.toShort()).toInt())}
             check(WavePeaks.view(impulse,0,frames.toLong(),1).maxOf{it.second}>.99f)
+            val cleaned=File(dir,"mejora.wav")
+            val cleanGain=Native.autoVoice(impulse.path,cleaned.path,17,frames-17L)
+            check(checkWave(cleaned)==frames-17L && cleanGain in 1..32000)
+            check(peak(cleaned,clip.copy(length=frames-17L))<15000)
+            check(peak(impulse,clip)==32760)
+            val levels=(0..4).map{t->
+                lib.prepare(dir,Song(clips=listOf(clip.copy(track=t))),false)
+                val stem=File(dir,"stem-$t.wav")
+                Native.exportMix(stem.path,frames.toLong(),false,channels=1)
+                peak(stem,clip)
+            }
+            check(levels.first()>0 && levels.drop(1).all{abs(it-levels.first()*.8)<2})
+            report.appendLine("Mejora automática conserva el original y la duración. Voces 2 a 5 al 80 % en WAV.")
             val delayed=File(dir,"calibracion.wav");val d=RATE*5;val h=header.array().clone()
             ByteBuffer.wrap(h).order(ByteOrder.LITTLE_ENDIAN).putInt(4,36+2*d).putInt(40,2*d)
             delayed.outputStream().buffered().use{f->f.write(h);val pulse=IntArray(d)
