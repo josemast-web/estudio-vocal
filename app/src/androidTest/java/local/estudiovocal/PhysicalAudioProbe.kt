@@ -17,6 +17,11 @@ internal fun Instrumentation.checkPhysicalAudio(){
     val original=vm.dir
     var session:File?=null
     var running=false
+    val previousCount=vm.countIn
+    val previousRoll=vm.preRoll
+    val previousLevel=vm.guideLevel
+    val previousEcho=vm.reduceEcho
+    var ok=false
     fun main(block:()->Unit){
         var failure:Throwable?=null
         runOnMainSync{runCatching(block).onFailure{failure=it}}
@@ -34,20 +39,32 @@ internal fun Instrumentation.checkPhysicalAudio(){
             vm.newSong("Verificación de micrófono")
             session=vm.dir
             check(session!=original)
-            vm.change(vm.song.copy(click=false,meter=0))
+            vm.change(vm.song.copy(click=false,meter=4,bpm=120))
+            vm.setPreparation(true,0)
+            vm.configureGuide(25,false)
             vm.start(true)
         }
+        until(12_000){vm.recording || vm.guideWarning.isNotEmpty()}
+        main{if(vm.guideWarning.isNotEmpty())vm.acceptGuide(false)}
         until(12_000){vm.recording}
-        SystemClock.sleep(1500)
-        main{
-            vm.stop()
-            val clip=vm.song.clips.single()
-            val wave=File(vm.dir,clip.file)
-            val frames=checkWave(wave)
-            val peak=peak(wave,clip)
-            check(frames>=RATE && peak>0)
-            report.appendLine("Grabación desde la actividad y el servicio: WAV mono de $frames cuadros a 48 kHz; pico $peak.")
-        }
+        check(vm.leadRemaining in 1L..2L*RATE && vm.takeLevel>0){"No se inició la cuenta con guía"}
+        until(6000){vm.elapsed>=2L*RATE || !vm.recording}
+        val captured=vm.elapsed
+        main{check(vm.recording);vm.stop()}
+        until(20_000){vm.idle}
+        val clip=vm.song.clips.single()
+        val wave=File(vm.dir,clip.file)
+        val frames=checkWave(wave)
+        val peak=peak(wave,clip)
+        check(kotlin.math.abs(frames-captured)<RATE/2){"Duración inesperada tras la cuenta. WAV $frames, transporte $captured"}
+        check(peak>0){"Entrada en silencio. Revisa el micrófono."}
+        report.appendLine("Cuenta de 4 pulsos a 120 BPM excluida. WAV mono de $frames cuadros a 48 kHz, pico $peak.")
+        main{vm.improveVoice()}
+        until(30_000){vm.idle}
+        val improved=vm.song.clips.single()
+        check(improved.file!=clip.file && improved.dryFile==clip.file && checkWave(File(vm.dir,improved.file))==clip.length){vm.message}
+        main{vm.undo();check(vm.song.clips.single()==clip)}
+        report.appendLine("Mejora automática y restauración de la toma correctas.")
         val echo=File.createTempFile("fisica-",".wav",app.cacheDir);sample=echo
         vm.library.prepare(vm.dir,Song(meter=0,click=false),false,calibration=1)
         Native.start(0,echo.path)
@@ -60,13 +77,23 @@ internal fun Instrumentation.checkPhysicalAudio(){
         val ms=AcousticTest.measure(echo,correction)
         check(route!=null)
         report.appendLine("Calibración acústica real, ${route.label}: ajuste de $ms ms.")
-        finish(Activity.RESULT_OK,Bundle().apply{putString("stream",report.toString()+"HARDWARE_OK")})
+        ok=true
     }catch(t:Throwable){
-        finish(Activity.RESULT_CANCELED,Bundle().apply{putString("stream",report.toString()+t.stackTraceToString())})
+        report.appendLine(t.stackTraceToString())
     }finally{
         if(running)runCatching{Native.stop()}
-        main{vm.stop();vm.activate(original);activity?.finish()}
-        session?.takeIf{it!=original}?.let(vm.library::deleteSession)
         sample?.delete()
+        main{vm.cancelRouteCheck();vm.stop()}
+        until(30_000){vm.idle}
+        main{
+            vm.setPreparation(previousCount,previousRoll)
+            vm.configureGuide(previousLevel,previousEcho)
+            vm.activate(original)
+            activity?.finish()
+        }
+        session?.takeIf{it!=original}?.let{check(vm.library.deleteSession(it))}
     }
+    finish(if(ok)Activity.RESULT_OK else Activity.RESULT_CANCELED,Bundle().apply{
+        putString("stream",report.toString()+if(ok)"HARDWARE_OK" else "HARDWARE_FAILED")
+    })
 }

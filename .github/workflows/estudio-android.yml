@@ -1,0 +1,48 @@
+name: Estudio Vocal en Android
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - name: Preparar el SDK y el motor de audio
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.0" "build-tools;36.0.0" "ndk;27.3.13750724" "cmake;3.22.1"
+          cd app/src/main/cpp/rnnoise2
+          model=rnnoise_data-0b50c45.tar.gz
+          curl --retry 3 -fsSL "https://media.xiph.org/rnnoise/models/$model" -o "$model"
+          echo "4ac81c5c0884ec4bd5907026aaae16209b7b76cd9d7f71af582094a2f98f4b43  $model" | sha256sum -c -
+          sh download_model.sh
+      - name: Señales sintéticas y metrónomo
+        run: bash app/src/test/cpp/run.sh
+      - name: Compilar APK y comprobar sesiones
+        run: bash gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
+      - name: Interfaz en teléfono y tableta
+        run: bash pruebas/apksim/run.sh
+      - name: Guardar capturas e informes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pruebas-android
+          path: |
+            app/build/apksim-*/
+            app/build/test-results/testDebugUnitTest/*.xml
+          retention-days: 7
+          if-no-files-found: warn
