@@ -58,3 +58,18 @@ El APK firmado queda en `entregas/`. La carpeta `firma-local/` guarda tu clave y
 
 - `bash gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest` ejecuta las pruebas del modelo de sesión y compila los APK de prueba.
 - `bash app/src/test/cpp/run.sh` prueba el análisis y procesamiento con señales sintéticas y el click previo en 3/4, 4/4 y 6/8. Usa Linux, un compilador C/C++17, los submódulos y `JAVA_HOME` apuntando al JDK.
+
+### APKSim y GitHub Actions
+
+Con el APK de depuración compilado y Docker con contenedores Linux, ejecuta `bash pruebas/apksim/run.sh` desde la raíz. La prueba usa la imagen oficial de [APKSim](https://apksim.dev/) 0.101.0 fijada por digest. El contenedor funciona sin red, con el APK y el guion montados en modo de lectura. El puerto de control queda dentro del contenedor.
+
+En cada perfil se abre una sesión nueva, se cambia el compás y el tempo, se comprueba la vinculación del volumen y se añaden Voz 5 y Piano. También se prueban los acordes, deshacer y rehacer, el panel de exportación y la importación de un proyecto con voz y base sintéticas. Se comprueban los controles y sus valores. Las capturas son para revisión visual. El directorio `app/build/apksim-*/` contiene los pasos, capturas, registros y un informe JUnit.
+
+El flujo `Estudio Vocal en Android` corre en los PR, en los cambios a main y bajo petición. Guarda los resultados durante siete días. La simulación cubre la interfaz sin llamar a Oboe. La captura y la calibración requieren un dispositivo físico.
+
+### Audio en un teléfono desde Windows
+
+1. Compila ambos APK con la misma clave de depuración. Ejecuta `python pruebas/paquete-windows.py` para crear `entregas/EstudioVocal-Windows.zip`.
+2. Extrae el ZIP en Windows, abre `Probar.cmd` y sigue las [indicaciones de conexión](pruebas/windows/LEEME.txt). Usa Android 11 o posterior con depuración inalámbrica y una red privada de confianza. El emparejamiento se hace localmente. No publiques ADB ni compartas el código.
+3. El script usa ADB instalado o descarga la versión de Google 37.0.3 con comprobación SHA-256 si aceptas la descarga. Instala la variante `.prueba` y su instrumentación. Si Android rechaza otra firma, conserva los datos y usa la misma clave de depuración que en la instalación anterior.
+4. La prueba `hardware` graba dos segundos tras cuatro pulsos a 120 BPM, comprueba la duración, procesa la voz, deshace la edición y mide el desfase acústico sin guardar una nueva calibración. La prueba `motor` usa señales sintéticas y verifica efectos, mezcla, exportación y recuperación de proyectos en el teléfono. El informe local `resultado-*.txt` debe indicar `HARDWARE_OK` y `PRUEBAS_OK`. Una ejecución interrumpida puede dejar una sesión temporal en la app de prueba.

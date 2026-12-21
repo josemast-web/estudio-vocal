@@ -101,6 +101,10 @@ class Probe:Instrumentation(){
             report.appendLine("Caché de picos, desfase residual de 105 ms, RNNoise 0.2, compresor y reverb: OK")
             report.appendLine("MP3 estéreo 256 kb/s streaming; pico decodificado "+20*log10(truePeak)+" dBTP")
             for(br in listOf(128,160,192)){val ch=if(br==192)2 else 1;Native.exportMix(File(dir,"perfil"+br+".mp3").path,frames.toLong(),true,ch,br)}
+            if(suite=="motor"){
+                finish(Activity.RESULT_OK,Bundle().apply{putString("stream",report.toString()+"PRUEBAS_OK")})
+                return
+            }
             lib.prepare(dir,Song(meter=0,click=false),false)
             try{Native.start(0,"/dev/null");SystemClock.sleep(1500);val position=Native.status(0);val fault=Native.status(2);check(position>RATE&&fault==0L){"Transporte: frames=$position, fallo=$fault"};report.appendLine("Entrada y salida Oboe activas durante 1,5 s: OK ($position cuadros)")}
             finally{Native.stop()}

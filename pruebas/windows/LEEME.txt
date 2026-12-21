@@ -1,0 +1,19 @@
+Estudio Vocal | Pruebas de audio en Android 11 o posterior
+1. Extrae el ZIP en tu PC. Conecta el celular a la misma Wi-Fi privada.
+2. En Android abre Opciones de desarrollador > Depuracion inalambrica.
+3. Abre Probar.cmd. Si no tienes ADB, puede descargar Android Platform-Tools
+   de Google tras tu confirmacion. No requiere permisos de administrador.
+4. Selecciona Vincular dispositivo con codigo. Escribe IP:puerto y el codigo
+   solo en la consola. Si este PC ya esta vinculado, omite ese paso con Enter.
+5. Vuelve a la pantalla de depuracion inalambrica y escribe la IP:puerto
+   de conexion. El segundo puerto suele ser diferente.
+6. Comprueba el modelo. Cierra cualquier sesion activa de la app de prueba.
+   Deja el telefono desbloqueado, sin auriculares, con volumen medio.
+7. Confirma la instalacion. Tras los cuatro pulsos canta dos segundos,
+   luego guarda silencio durante las senales de calibracion.
+8. Comparte solo el archivo resultado-*.txt. Desactiva la depuracion al terminar.
+
+El proceso instala o actualiza local.estudiovocal.prueba y su APK de pruebas.
+Usa el permiso de microfono para la prueba y lo revoca si tuvo que concederlo.
+No desinstala aplicaciones. Si Android rechaza la firma, conserva los proyectos
+y comparte el error antes de hacer cambios. Las pruebas no envian audio.
