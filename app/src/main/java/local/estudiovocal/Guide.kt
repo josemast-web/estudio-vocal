@@ -14,7 +14,7 @@ internal fun Song.hasGuide(countIn:Boolean):Boolean{
     val only=mix.solo
     fun audible(t:Int)=only==-1||only==t
     return (meter!=0&&(countIn||(click&&audible(6))))||
-        clips.any{audible(it.track)&&!muted[it.track]&&volumes[it.track]>0&&it.gain>0}||
+        clips.any{audible(it.track)&&!muted[it.track]&&volume(it.track)>0&&it.gain>0}||
         (meter!=0&&audible(5)&&notes.isNotEmpty()&&!muted[5]&&volumes[5]>0)||
         (audible(7)&&base!=null&&!mix.baseMute&&mix.baseVolume>0)
 }

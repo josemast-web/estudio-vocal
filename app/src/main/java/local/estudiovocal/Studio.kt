@@ -67,7 +67,7 @@ class Studio(app:Application){
     var testingLevel by mutableStateOf(false);private set
     var saturated by mutableStateOf(false);private set
     var leadRemaining by mutableLongStateOf(0);private set
-    var countIn by mutableStateOf(prefs.getBoolean("count_in",false));private set
+    var countIn by mutableStateOf(prefs.getBoolean("count_in",true));private set
     var preRoll by mutableIntStateOf(prefs.getInt("pre_roll",0));private set
     fun setPreparation(count:Boolean,seconds:Int){
         countIn=count;preRoll=seconds.coerceIn(0,6)
@@ -122,6 +122,7 @@ class Studio(app:Application){
     private fun commit(s:Song,undo:List<Song>,redo:List<Song>){
         val (past,next)=library.saveState(dir,s,undo,redo)
         history.clear();history.addAll(past);future.clear();future.addAll(next);song=s
+        if(track !in s.lanes){track=0;selected=null}
     }
     fun change(s:Song){
         if(!idle||s==song)return
@@ -191,9 +192,12 @@ class Studio(app:Application){
         val b=beats.coerceIn(1,noteLimit(n))
         if(b!=n.beats&&idle)change(song.copy(notes=song.notes.map{if(it==n)it.copy(beats=b) else it}))
     }
-    fun meter(m:Int){
-        val limit=if(m==3)3 else if(m==6)6 else 4
-        change(song.copy(meter=m,notes=if(m==0)song.notes else song.notes.map{it.copy(beat=it.beat.coerceAtMost(limit-1))}))
+    fun applySettings(settings:Song,count:Boolean){
+        if(!idle)return
+        val notes=if(settings.meter==0 || settings.meter==song.meter)song.notes else
+            song.notes.map{it.copy(beat=it.beat.coerceAtMost(settings.beats-1))}
+        change(settings.copy(notes=notes))
+        setPreparation(count,preRoll)
     }
     private suspend fun <T> work(label:String,task:()->T):T{
         busy=label;return try{withContext(Dispatchers.IO){task()}}finally{busy=""}
@@ -207,6 +211,40 @@ class Studio(app:Application){
     internal suspend fun freeSpace(preview:CleanupPreview):CleanupResult {
         check(idle && dir==preview.folder)
         return work(tr(R.string.space_working)){library.releaseSpace(preview)}
+    }
+    fun improveVoice(){
+        val s=song
+        val t=track
+        if(!idle || t !in 0..4 || s.clips.none{it.track==t})return
+        val folder=dir
+        job{
+            val files=mutableListOf<File>()
+            var saved=false
+            try{
+                val label=tr(R.string.auto_voice_label)
+                val clips=work(tr(R.string.auto_voice_busy,trackName(t))){
+                    s.clips.map{c->
+                        if(c.track!=t)return@map c
+                        val output=File(folder,uuid()+".wav")
+                        files.add(output)
+                        val gain=Native.autoVoice(File(folder,c.file).path,output.path,c.offset,c.length)
+                        if(gain==0){
+                            output.delete()
+                            return@map c
+                        }
+                        check(checkWave(output)==c.length)
+                        c.copy(file=output.name,offset=0,gain=gain,label=label,
+                            dryFile=c.dryFile.ifEmpty{c.file},dryOffset=if(c.dryFile.isEmpty())c.offset else c.dryOffset,
+                            dryGain=c.dryGain?:c.gain)
+                    }
+                }
+                if(clips==s.clips){say(tr(R.string.ui_la_toma_esta_en_silencio));return@job}
+                val volumes=if(s.linked(t))s.volumes else s.volumes.setting(t,1000)
+                commit(s.copy(clips=clips,volumes=volumes),history+s,emptyList())
+                saved=true
+                say(tr(R.string.auto_voice_done,trackName(t)))
+            }finally{if(!saved)files.forEach{it.delete()}}
+        }
     }
     fun normalize(){
         val c=clip?:return;if(!idle)return
@@ -304,7 +342,7 @@ class Studio(app:Application){
             library.prepare(dir,song,song.click&&(monitor<0||monitor==6),monitor)
             origin=cursor
             if(record)library.atomic(journal,JSONObject().put("file",File(path).name).put("track",track).put("at",origin).put("loop",region?.json()).toString())
-            val count=if(record&&countIn&&song.meter!=0)song.frame(1) else 0L
+            val count=song.countFrames(record && countIn)
             val lead=if(record)max(count,min(cursor,preRoll*RATE.toLong())) else 0L
             Native.startTake(origin,path,lead,count,region?.a?:0,region?.b?:0,if(record)takeLevel else 100,if(record)expectedOutput else 0)
             playing=true;recording=record;leadRemaining=lead;elapsed=-lead;message="";saturated=false

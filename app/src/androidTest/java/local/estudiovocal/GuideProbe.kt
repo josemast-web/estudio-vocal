@@ -102,7 +102,7 @@ internal fun Instrumentation.checkGuideProtection(){
             main{vm.cancelRouteCheck();check(vm.idle);vm.start(true)}
             waitUntil(vm){vm.guideWarning.isNotEmpty()}
             main{vm.acceptGuide(false)}
-            waitUntil(vm){vm.recording}
+            waitUntil(vm){vm.recording && vm.leadRemaining==0L}
             check(vm.takeLevel==30)
             SystemClock.sleep(1650)
             main{vm.stop()}
@@ -111,7 +111,7 @@ internal fun Instrumentation.checkGuideProtection(){
             main{vm.select(1);vm.start(true)}
             waitUntil(vm){vm.guideWarning.isNotEmpty()}
             main{vm.acceptGuide(true)}
-            waitUntil(vm){vm.recording}
+            waitUntil(vm){vm.recording && vm.leadRemaining==0L}
             check(vm.takeLevel==0)
             SystemClock.sleep(900)
             main{vm.stop()}
